@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It's Always 4:20</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      gap: 1rem;
+      background: #111a0b;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    #clk {
+      width: min(78vmin, 370px);
+      height: auto;
+      display: block;
+    }
+
+    .hand {
+      transform-origin: 200px 200px;
+    }
+
+    .tagline {
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(126, 200, 80, 0.5);
+      letter-spacing: 0.06em;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="sr-only">It's always 4:20 o'clock — a joke analog clock where every hour mark is a 4</h1>
+
+  <svg id="clk" viewBox="0 0 400 400" role="img" aria-labelledby="ct cd">
+    <title id="ct">It's always 4:20</title>
+    <desc id="cd">Analog clock where every hour position reads 4</desc>
+
+    <!-- Bezel -->
+    <circle cx="200" cy="200" r="198" fill="#1a2410"/>
+    <circle cx="200" cy="200" r="195" fill="#1a2410" stroke="#5a8a3a" stroke-width="2"/>
+    <!-- Face -->
+    <circle cx="200" cy="200" r="188" fill="#1e2b14"/>
+    <circle cx="200" cy="200" r="187" fill="none" stroke="rgba(130,200,80,0.08)" stroke-width="1"/>
+
+    <!-- Tick marks (minute marks only; hour positions are the 4s) -->
+    <g id="ticks"></g>
+
+    <!-- The 4s -->
+    <g id="fours"></g>
+
+    <!-- Hands: minute, hour, second -->
+    <line id="mhand" x1="200" y1="220" x2="200" y2="58"
+          stroke="#d4e8b0" stroke-width="3" stroke-linecap="round" class="hand"/>
+    <line id="hhand" x1="200" y1="220" x2="200" y2="98"
+          stroke="#d4e8b0" stroke-width="6" stroke-linecap="round" class="hand"/>
+    <line id="shand" x1="200" y1="242" x2="200" y2="46"
+          stroke="#7ec850" stroke-width="1.5" stroke-linecap="round" class="hand"/>
+
+    <!-- Center jewel -->
+    <circle cx="200" cy="200" r="7" fill="#7ec850"/>
+    <circle cx="200" cy="200" r="2.8" fill="#1e2b14"/>
+  </svg>
+
+  <p class="tagline">it's always 4:20 somewhere</p>
+
+  <script>
+    const CX = 200, CY = 200;
+
+    // Minute tick marks (skip positions where the 4s go)
+    const ticksG = document.getElementById('ticks');
+    for (let i = 0; i < 60; i++) {
+      if (i % 5 === 0) continue; // hour positions are handled by the 4s
+      const a = (i / 60) * Math.PI * 2;
+      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      ln.setAttribute('x1', CX + 185 * Math.sin(a));
+      ln.setAttribute('y1', CY - 185 * Math.cos(a));
+      ln.setAttribute('x2', CX + 178 * Math.sin(a));
+      ln.setAttribute('y2', CY - 178 * Math.cos(a));
+      ln.setAttribute('stroke', 'rgba(126,200,80,0.25)');
+      ln.setAttribute('stroke-width', '0.8');
+      ln.setAttribute('stroke-linecap', 'round');
+      ticksG.appendChild(ln);
+    }
+
+    // Place a "4" at every hour position
+    const foursG = document.getElementById('fours');
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const r = 158;
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', CX + r * Math.sin(a));
+      t.setAttribute('y', CY - r * Math.cos(a));
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('dominant-baseline', 'central');
+      t.setAttribute('fill', '#7ec850');
+      t.setAttribute('font-family', 'Georgia, "Times New Roman", serif');
+      t.setAttribute('font-size', '28');
+      t.setAttribute('font-weight', '700');
+      t.textContent = '4';
+      foursG.appendChild(t);
+    }
+
+    // Clock update loop — smooth sweep via requestAnimationFrame + millisecond interpolation
+    const hEl  = document.getElementById('hhand');
+    const mEl  = document.getElementById('mhand');
+    const sEl  = document.getElementById('shand');
+    const desc = document.getElementById('cd');
+    let lastSec = -1;
+
+    function tick() {
+      const now = new Date();
+      const ms  = now.getMilliseconds();
+      const s   = now.getSeconds()  + ms / 1000;
+      const m   = now.getMinutes()  + s  / 60;
+      const h   = (now.getHours() % 12) + m / 60;
+
+      sEl.style.transform = `rotate(${(s / 60)  * 360}deg)`;
+      mEl.style.transform = `rotate(${(m / 60)  * 360}deg)`;
+      hEl.style.transform = `rotate(${(h / 12)  * 360}deg)`;
+
+      // Update accessible description once per second
+      if (now.getSeconds() !== lastSec) {
+        lastSec = now.getSeconds();
+        const hh = now.getHours()  .toString().padStart(2, '0');
+        const mm = now.getMinutes().toString().padStart(2, '0');
+        const ss = lastSec         .toString().padStart(2, '0');
+        desc.textContent = `Clock showing ${hh}:${mm}:${ss} — every hour mark reads 4`;
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    tick();
+  </script>
+
+</body>
+</html>

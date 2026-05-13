@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8XH9EK9PF"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-Q8XH9EK9PF');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#4CAF50" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="deusopus">
+  <meta name="description" content="Read the Smoke by Cannacoin whitepaper. Discover our hybrid PoW/PoS cannabis blockchain, tokenomics, staking, and a step-by-step Scrypt mining tutorial.">
+  <meta name="keywords" content="cannabis blockchain, cannabis crypto, decentralized cannabis blockchain, SMOKE token, Cannacoin whitepaper, SMOKE mining tutorial, Scrypt ASIC mining, Zalmex pool, crypto for cannabis industry">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://cannacoin.org/whitepaper">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- Resource hints -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Smoke by Cannacoin™ | Official Whitepaper & Mining Tutorial">
+  <meta property="og:description" content="Read the Smoke by Cannacoin whitepaper. Discover our hybrid PoW/PoS cannabis blockchain, tokenomics, staking, and a step-by-step Scrypt mining tutorial.">
+  <meta property="og:image" content="https://cannacoin.org/cannacoin-card.png">
+  <meta property="og:image:alt" content="Smoke by Cannacoin Card">
+  <meta property="og:url" content="https://cannacoin.org/whitepaper">
+  <meta property="og:site_name" content="Cannacoin">
+  <meta property="article:published_time" content="2025-03-01">
+  <meta property="article:modified_time" content="2026-05-11">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@CannacoinTM">
+  <meta name="twitter:title" content="Smoke by Cannacoin™ | Official Whitepaper & Mining Tutorial">
+  <meta name="twitter:description" content="Read the Smoke by Cannacoin whitepaper. Hybrid PoW/PoS cannabis blockchain, tokenomics, and Scrypt ASIC mining tutorial.">
+  <meta name="twitter:image" content="https://cannacoin.org/cannacoin-card.png">
+
+  <title>Smoke by Cannacoin™ Community Foundation</title>
+
+  <!-- Pre-load theme to prevent FOUC -->
+  <script>
+    (function(){
+      var s=localStorage.getItem('theme'),p=window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if(s==='dark'||(!s&&p)) document.documentElement.setAttribute('data-theme','dark');
+    })();
+  </script>
+
+  <!-- Consolidated JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":"TechArticle",
+        "headline":"Smoke by Cannacoin™ — A Peer-to-Peer Electronic Cannabis Cash System",
+        "name":"Smoke by Cannacoin Whitepaper",
+        "url":"https://cannacoin.org/whitepaper.pdf",
+        "image":"https://cannacoin.org/cannacoin-card.png",
+        "description":"A cannabis-focused hybrid PoW/PoS blockchain project: protocol parameters, wallet downloads, tokenomics, Scrypt ASIC mining tutorial on Zalmex, staking, and proposed supply-chain roadmap features.",
+        "inLanguage":"en",
+        "datePublished":"2025-03-01",
+        "dateModified":"2026-05-11",
+        "author":{"@type":"Person","name":"deusopus","email":"deusopus@gmail.com"},
+        "publisher":{"@type":"Organization","name":"Cannacoin","url":"https://cannacoin.org","logo":{"@type":"ImageObject","url":"https://cannacoin.org/cannacoin-logo.png"}},
+        "mainEntityOfPage":{"@type":"WebPage","@id":"https://cannacoin.org/whitepaper"}
+      },
+      {
+        "@type":"HowTo",
+        "name":"How to Mine SMOKE with a Scrypt ASIC on Zalmex",
+        "description":"Step-by-step guide: wallet setup and verification, node configuration, ASIC setup, Zalmex pool config, monitoring payouts, and enabling staking.",
+        "supply":[
+          {"@type":"HowToSupply","name":"Scrypt-compatible ASIC miner (Antminer L3+/L7, Goldshell Mini-Doge, Innosilicon A6+)"},
+          {"@type":"HowToSupply","name":"SMOKE wallet (Windows, Linux, or Raspberry Pi)"},
+          {"@type":"HowToSupply","name":"Ethernet connection"}
+        ],
+        "tool":[{"@type":"HowToTool","name":"Web browser"},{"@type":"HowToTool","name":"Text editor"}],
+        "step":[
+          {"@type":"HowToStep","name":"Wallet Setup & Sync","text":"Download the SMOKE wallet, verify the SHA256 hash against SHA256SUMS.txt, install, let it sync, and copy your receive address (starts with S)."},
+          {"@type":"HowToStep","name":"Configure Your Node","text":"Create smoke.conf with RPC credentials, daemon=1, listen=1, server=1, and addnode=cannacoin.duckdns.org."},
+          {"@type":"HowToStep","name":"Find & Access Your ASIC","text":"Locate your ASIC on the local network via Advanced IP Scanner or your router client list, then log in to its web dashboard."},
+          {"@type":"HowToStep","name":"Configure the Zalmex Pool","text":"Set URL to stratum+tcp://zalmex.online:3433, worker to your SMOKE address, and password to c=SMOKE."},
+          {"@type":"HowToStep","name":"Monitor Miner & Payouts","text":"Verify hashrate on the ASIC dashboard, check pool stats on zalmex.online, and confirm wallet payouts after 12 confirmations."},
+          {"@type":"HowToStep","name":"Enable Staking","text":"Unlock your wallet for staking only to earn 21 SMOKE per PoS block passively."}
+        ]
+      },
+      {
+        "@type":"FAQPage",
+        "mainEntity":[
+          {"@type":"Question","name":"What is Smoke by Cannacoin?","acceptedAnswer":{"@type":"Answer","text":"A hybrid PoW/PoS blockchain purpose-built for cannabis-industry commerce. Fixed supply of 420,000,069 SMOKE. Built on Blackcoin 13.2's Scrypt algorithm."}},
+          {"@type":"Question","name":"How do I start mining SMOKE?","acceptedAnswer":{"@type":"Answer","text":"Download and verify a wallet from cannacoin.org, configure smoke.conf, point your Scrypt ASIC at stratum+tcp://zalmex.online:3433 with password c=SMOKE, and your SMOKE address as the worker."}},
+          {"@type":"Question","name":"What hardware do I need?","acceptedAnswer":{"@type":"Answer","text":"Any Scrypt-compatible ASIC (Antminer L3+, L7, Goldshell Mini-Doge, Innosilicon A6+). Connect via Ethernet."}},
+          {"@type":"Question","name":"Are the proposed features implemented?","acceptedAnswer":{"@type":"Answer","text":"No. Seed-to-sale tracking, NFT metadata, inventory tracking, ChainID identity, and collateralized lending are roadmap concepts. Only core blockchain, PoW mining, and PoS staking are live."}},
+          {"@type":"Question","name":"Where can I get free SMOKE?","acceptedAnswer":{"@type":"Answer","text":"Join the official Discord at https://discord.gg/zEQcGdSXrw and follow the faucet instructions."}}
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ── SELF-HOSTED FONTS ─────────────────────────────────── */
+    @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/poppins-v20-latin-regular.woff2') format('woff2')}
+    @font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/poppins-v20-latin-medium.woff2') format('woff2')}
+    @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/poppins-v20-latin-semibold.woff2') format('woff2')}
+    @font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/poppins-v20-latin-bold.woff2') format('woff2')}
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --primary:     #4CAF50;
+      --primary-d:   #388E3C;
+      --secondary:   #8BC34A;
+      --accent:      #FFC107;
+      --accent-d:    #F9A825;
+      --danger:      #E91E63;
+      --info:        #0078d4;
+      --linux:       #e55c00;
+      --bg:          #F8F8F8;
+      --text:        #333;
+      --heading:     #1a1a1a;
+      --card-bg:     #ffffff;
+      --border:      #e8e8e8;
+      --muted:       #666;
+      --code-bg:     #f4f8f4;
+      --code-border: #d4e8d4;
+      --code-text:   #1B5E20;
+      --code-val:    #C2185B;
+      --shadow:      0 4px 8px rgba(0,0,0,.05);
+      --shadow-lg:   0 12px 32px rgba(0,0,0,.10);
+      --table-hdr:   #f2f2f2;
+      --tip-bg:      #f0f8f0;
+      --warn-bg:     #fffbf0;
+      --info-bg:     #f0f6ff;
+      --speed:       .3s;
+      --ticker-h:    90px;
+      --radius:      10px;
+      --radius-sm:   6px;
+    }
+    [data-theme="dark"]{
+      --bg:        #121212;
+      --text:      #e0e0e0;
+      --heading:   #ffffff;
+      --card-bg:   #1e1e1e;
+      --border:    #333;
+      --muted:     #aaa;
+      --code-bg:   #222;
+      --code-border:#444;
+      --shadow:    0 4px 8px rgba(0,0,0,.5);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,.8);
+      --table-hdr: #2a2a2a;
+      --tip-bg:    #152215;
+      --warn-bg:   #2a220c;
+      --info-bg:   #0f1924;
+      --code-text: #8BC34A;
+      --code-val:  #FF80AB;
+    }
+
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--ticker-h) + 32px)}
+    body{
+      font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      background:var(--bg);color:var(--text);line-height:1.6;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+      transition:background var(--speed),color var(--speed);
+    }
+
+    /* ── READING PROGRESS BAR ─────────────────────────────── */
+    #progress-bar{
+      position:fixed;top:0;left:0;height:3px;width:0%;
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      z-index:10000;transition:width .1s linear;
+      box-shadow:0 0 6px rgba(76,175,80,.6);
+    }
+
+    /* ── ACCESSIBILITY ─────────────────────────────────────── */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .skip-link{
+      position:fixed;top:-100%;left:50%;transform:translateX(-50%);
+      background:var(--primary);color:#fff;padding:10px 20px;
+      z-index:10001;border-radius:0 0 6px 6px;font-weight:600;
+      text-decoration:none;transition:top var(--speed);
+    }
+    .skip-link:focus{top:0;outline:none}
+    a:focus-visible,button:focus-visible,summary:focus-visible,
+    [role="checkbox"]:focus-visible,[role="button"]:focus-visible,[tabindex="0"]:focus-visible{
+      outline:3px solid var(--primary);outline-offset:2px;border-radius:3px;
+    }
+    /* ARIA live region for copy toasts */
+    #copy-announce{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+      background:var(--heading);color:var(--bg);padding:8px 20px;border-radius:999px;
+      font-size:.82em;font-weight:600;z-index:9998;pointer-events:none;
+      opacity:0;transition:opacity .25s;white-space:nowrap;
+    }
+    #copy-announce.show{opacity:1}
+
+    /* ── BASE ELEMENTS ─────────────────────────────────────── */
+    a{color:var(--primary);text-decoration-thickness:.08em;text-underline-offset:.15em}
+    a:hover{color:var(--secondary)}
+    h1,h2,h3{color:var(--heading);font-weight:700;line-height:1.2;margin-bottom:20px;overflow-wrap:break-word}
+    h1{font-size:clamp(2.4em,6vw,3.6em);text-align:center;letter-spacing:-1px}
+    h2{
+      font-size:clamp(1.7em,4vw,2.3em);
+      border-bottom:3px solid var(--secondary);padding-bottom:10px;
+      width:fit-content;margin-top:10px;
+      display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    }
+    h2 .num{
+      background:var(--primary);color:#fff;width:32px;height:32px;
+      border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+      font-size:.55em;font-weight:700;flex-shrink:0;
+    }
+    h3{font-size:1.2em;margin-top:20px}
+    p{font-size:1.05em;margin-bottom:22px;color:var(--text);overflow-wrap:break-word}
+    ul{list-style:none;padding:0}
+    ul li{font-size:1.05em;margin-bottom:10px;position:relative;padding-left:25px}
+    ul li::before{content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;left:0;top:3px;color:var(--primary);font-size:.85em}
+
+    /* ── CRYPTO TICKER ────────────────────────────────────── */
+    .crypto-ticker{
+      background:#1a1a2e;color:#e0e0e0;
+      position:fixed;top:0;left:0;width:100%;z-index:1000;
+      height:32px;overflow:hidden;font-size:.82em;font-weight:500;
+      box-shadow:0 1px 4px rgba(0,0,0,.3);
+    }
+    .crypto-ticker-track{
+      display:flex;align-items:center;height:100%;white-space:nowrap;
+      animation:cryptoScroll 60s linear infinite;
+    }
+    .crypto-ticker-track:hover{animation-play-state:paused}
+    @keyframes cryptoScroll{
+      0%{transform:translateX(0)}
+      100%{transform:translateX(-50%)}
+    }
+    .crypto-item{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:0 18px;border-right:1px solid rgba(255,255,255,.08);
+      flex-shrink:0;
+    }
+    .crypto-item img{width:16px;height:16px;border-radius:50%}
+    .crypto-item .crypto-symbol{color:var(--accent);font-weight:700;text-transform:uppercase}
+    .crypto-item .crypto-price{color:#fff}
+    .crypto-item .crypto-change{font-weight:700;font-size:.92em}
+    .crypto-item .crypto-change.up{color:#4CAF50}
+    .crypto-item .crypto-change.down{color:#E91E63}
+    [data-theme="dark"] .crypto-ticker{background:#0d0d1a}
+
+    /* ── TICKER ───────────────────────────────────────────── */
+    .ticker{
+      background:var(--accent);color:#222;text-align:center;
+      padding:10px;font-weight:600;font-size:1em;
+      position:fixed;top:32px;left:0;width:100%;z-index:999;
+      box-shadow:0 2px 5px rgba(0,0,0,.1);
+      display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;
+    }
+    .ticker a{color:#1B5E20;margin:0 3px}
+    .ticker .btn{color:#fff;background:var(--primary);text-decoration:none;padding:5px 14px;border-radius:4px;font-size:.88em}
+    .ticker .btn:hover{color:#fff;background:var(--primary-d)}
+    .ticker .btn-pink{background:#E91E63}
+    .ticker .btn-pink:hover{background:#C2185B}
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero{
+      position:relative;overflow:hidden;color:#fff;text-align:center;
+      border-radius:0 0 12px 12px;box-shadow:var(--shadow);
+      background:linear-gradient(135deg,#2E7D32,#1B5E20);
+      margin-top:var(--ticker-h);min-height:620px;display:grid;place-items:center;
+    }
+    .hero-video{
+      position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;
+      width:100%;height:100%;transform:translate(-50%,-50%);z-index:0;object-fit:cover;
+    }
+    .hero-overlay{
+      position:relative;z-index:1;width:100%;min-height:620px;
+      padding:120px 30px 100px;display:grid;place-items:center;
+      background:radial-gradient(circle at 50% 20%,rgba(139,195,74,.25),transparent 30%),
+                 linear-gradient(rgba(0,0,0,.46),rgba(0,0,0,.58));
+    }
+    .hero-inner{max-width:960px;margin:0 auto}
+    .hero h1,.hero p{color:#fff}
+    .hero p{font-size:1.15em;max-width:820px;margin:18px auto}
+    .hero .status-note{
+      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+      border-radius:999px;color:#fff;display:inline-block;
+      font-size:.88em;font-weight:600;margin-bottom:18px;padding:7px 15px;
+    }
+    .pill-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+    .pill{
+      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+      border-radius:999px;padding:5px 14px;font-size:.82em;color:rgba(255,255,255,.85);
+    }
+    .pill strong{color:#fff}
+
+    /* ── BUTTONS ──────────────────────────────────────────── */
+    .btn-group{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .button{
+      display:inline-flex;align-items:center;justify-content:center;
+      background:var(--primary);color:#fff;padding:11px 22px;
+      border-radius:var(--radius-sm);text-decoration:none;font-weight:500;
+      transition:background var(--speed),transform var(--speed),box-shadow var(--speed);
+      box-shadow:0 2px 5px rgba(0,0,0,.1);margin:8px;
+      min-height:44px;min-width:44px;cursor:pointer;
+      border:none;font-family:inherit;font-size:inherit;
+    }
+    .button:hover{background:var(--secondary);box-shadow:0 6px 14px rgba(0,0,0,.15);transform:translateY(-2px);color:#fff;text-decoration:none}
+    .button.secondary{background:var(--card-bg);color:var(--code-text)}
+    .button.secondary:hover{background:var(--tip-bg);color:var(--code-text)}
+    .button i{margin-right:7px}
+
+    /* ── THEME FAB ────────────────────────────────────────── */
+    .theme-fab{
+      position:fixed;bottom:80px;right:22px;width:48px;height:48px;
+      border-radius:50%;background:var(--primary);color:#fff;border:none;
+      font-size:1.2em;display:flex;align-items:center;justify-content:center;
+      cursor:pointer;box-shadow:var(--shadow-lg);z-index:9999;
+      transition:background var(--speed),transform var(--speed);
+    }
+    .theme-fab:hover{background:var(--secondary);transform:scale(1.1)}
+
+    /* ── BACK TO TOP ──────────────────────────────────────── */
+    #back-top{
+      position:fixed;bottom:22px;right:22px;width:44px;height:44px;
+      border-radius:50%;background:var(--card-bg);color:var(--primary);
+      border:2px solid var(--primary);font-size:1em;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;box-shadow:var(--shadow);z-index:9998;
+      opacity:0;pointer-events:none;
+      transition:opacity .3s,background .2s,transform .2s;
+    }
+    #back-top.show{opacity:1;pointer-events:all}
+    #back-top:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+
+    /* ── LAYOUT ───────────────────────────────────────────── */
+    .container{
+      max-width:1100px;margin:0 auto;padding:60px 30px;
+      display:flex;flex-wrap:wrap;overflow-x:clip;
+    }
+    .content-col{flex:1;min-width:0;max-width:800px;margin-right:40px;display:flex;flex-direction:column}
+    .main-content{width:100%}
+
+    /* ── SIDEBAR ──────────────────────────────────────────── */
+    .sidebar{
+      width:250px;position:sticky;top:92px;align-self:flex-start;
+      max-height:calc(100vh - 110px);overflow-y:auto;
+    }
+    .sidebar::-webkit-scrollbar{width:4px}
+    .sidebar::-webkit-scrollbar-track{background:transparent}
+    .sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+    .sidebar .logo-wrap{text-align:left;margin-bottom:18px}
+    .sidebar .logo-wrap img{max-width:200px;height:auto}
+    .sidebar li{margin-bottom:9px;padding-left:0;font-size:.95em}
+    .sidebar li::before{content:none}
+    .sidebar li i{margin-right:9px;color:var(--primary);width:16px;text-align:center}
+    .sidebar a{color:var(--text);text-decoration:none;font-weight:500;transition:color .2s}
+    .sidebar a:hover,.sidebar a.active{color:var(--primary)}
+    .nav-group{
+      margin-top:4px;padding-left:20px;
+      border-left:2px solid var(--border);margin-left:6px;
+    }
+    .nav-group li{margin-bottom:5px;font-size:.87em}
+    .nav-group li i{font-size:.8em;margin-right:7px}
+
+    /* Mobile sidebar toggle */
+    .sidebar-toggle{
+      display:none;width:100%;padding:10px 16px;
+      background:var(--card-bg);border:1px solid var(--border);
+      border-radius:var(--radius-sm);color:var(--text);
+      font-family:inherit;font-size:.92em;font-weight:600;
+      cursor:pointer;text-align:left;margin-bottom:12px;
+      align-items:center;gap:10px;
+    }
+    .sidebar-toggle i{color:var(--primary)}
+    .sidebar-nav{display:block}
+
+    /* ── CARDS ────────────────────────────────────────────── */
+    section.card,.card{
+      background:var(--card-bg);border-radius:var(--radius);
+      padding:28px;margin-bottom:28px;box-shadow:var(--shadow);
+      transition:transform .2s,box-shadow .2s,background var(--speed);
+      animation:fadeUp .45s ease both;
+    }
+    section.card:hover,.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .risk-card{border-left:5px solid var(--accent);background:var(--warn-bg)}
+    .mining-intro-card{border-left:5px solid var(--primary);background:var(--tip-bg)}
+    .mining-intro-card .pill-row{justify-content:flex-start;margin-top:14px}
+    .mining-intro-card .pill{background:var(--card-bg);border-color:var(--code-border);color:var(--muted)}
+    .mining-intro-card .pill strong{color:var(--heading)}
+
+    /* ── STATUS BADGES ────────────────────────────────────── */
+    .badge{
+      display:inline-flex;align-items:center;gap:5px;
+      font-size:.65em;padding:3px 10px;border-radius:999px;
+      letter-spacing:.5px;font-weight:700;vertical-align:middle;margin-left:6px;
+    }
+    .badge-live{background:rgba(76,175,80,.12);border:1px solid rgba(76,175,80,.4);color:#2E7D32}
+    [data-theme="dark"] .badge-live{color:var(--secondary)}
+    .badge-proposed{background:rgba(0,120,212,.1);border:1px solid rgba(0,120,212,.3);color:var(--info)}
+    .badge-conceptual{background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.4);color:#7a5000}
+    [data-theme="dark"] .badge-conceptual{color:var(--accent)}
+
+    /* ── FEATURE MATRIX TABLE ────────────────────────────── */
+    .feature-matrix{width:100%;border-collapse:collapse;margin:16px 0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .feature-matrix th,.feature-matrix td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:left;font-size:.92em;vertical-align:top}
+    .feature-matrix th{background:var(--table-hdr);font-weight:700;color:var(--heading);font-size:.8em;letter-spacing:.5px;text-transform:uppercase}
+    .feature-matrix tr:last-child td{border-bottom:none}
+    .feature-matrix tr:hover td{background:rgba(76,175,80,.03)}
+
+    /* ── EMISSION TIMELINE ───────────────────────────────── */
+    .emission-bar-wrap{margin:24px 0 8px}
+    .emission-bar{
+      display:flex;border-radius:8px;overflow:hidden;height:38px;
+      box-shadow:0 2px 6px rgba(0,0,0,.1);position:relative;
+    }
+    .em-seg{
+      display:flex;align-items:center;justify-content:center;
+      font-size:.72em;font-weight:700;color:#fff;
+      transition:filter .2s;cursor:default;position:relative;
+      overflow:hidden;white-space:nowrap;
+    }
+    .em-seg:hover{filter:brightness(1.1)}
+    .em-seg.premine{background:#FFC107;color:#333;flex:5}
+    .em-seg.pow{background:#4CAF50;flex:25}
+    .em-seg.pos{background:#8BC34A;flex:70}
+    .emission-labels{display:grid;grid-template-columns:5fr 25fr 70fr;gap:0;margin-top:8px}
+    .emission-labels span{font-size:.75em;color:var(--muted);text-align:center;padding:0 4px}
+
+    /* ── TABLES ───────────────────────────────────────────── */
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:24px}
+    table{width:100%;border-collapse:collapse;box-shadow:var(--shadow);border-radius:8px;overflow:hidden;background:var(--card-bg)}
+    th,td{padding:13px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+    th{background:var(--table-hdr);font-weight:600;color:var(--heading)}
+    .config-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.88em;background:var(--card-bg);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+    .config-table th{background:var(--table-hdr);text-align:left;padding:11px 13px;font-weight:600;color:var(--heading);font-size:.82em;letter-spacing:.5px;text-transform:uppercase;border-bottom:2px solid var(--border)}
+    .config-table td{padding:9px 13px;border-bottom:1px solid var(--border);vertical-align:top}
+    .config-table tr:hover td{background:rgba(76,175,80,.03)}
+    .config-table tr:last-child td{border-bottom:none}
+    .config-table td:first-child{color:var(--muted);font-size:.88em;width:180px;font-weight:500}
+    .config-table td:nth-child(2){font-family:'SFMono-Regular',Consolas,monospace;font-size:.84em;color:var(--code-text)}
+    .config-table td:last-child{color:var(--muted);font-size:.88em}
+    /* Full params table - 2-col variant */
+    .params-table td:first-child{width:220px;color:var(--muted);font-size:.88em;font-weight:500}
+    .params-table td:nth-child(2){font-family:'SFMono-Regular',Consolas,monospace;font-size:.84em;color:var(--code-text)}
+
+    /* ── TAGS ────────────────────────────────────────────── */
+    .tag-win,.tag-linux,.tag-both{font-size:.55em;padding:3px 10px;border-radius:99px;letter-spacing:1px;font-weight:600;vertical-align:middle}
+    .tag-win{background:rgba(0,120,212,.1);border:1px solid rgba(0,120,212,.3);color:var(--info)}
+    .tag-linux{background:rgba(229,92,0,.1);border:1px solid rgba(229,92,0,.3);color:var(--linux)}
+    .tag-both{background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.25);color:var(--primary)}
+
+    /* ── STEPS ───────────────────────────────────────────── */
+    .steps{display:flex;flex-direction:column;gap:14px;list-style:none;padding:0;margin:0}
+    .step{display:grid;grid-template-columns:36px 1fr;gap:0 14px;padding-left:0;font-size:1em}
+    .step::before{content:none}
+    .step-num{
+      width:36px;height:36px;background:var(--tip-bg);
+      border:2px solid var(--primary);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:.82em;font-weight:700;color:var(--primary);
+      flex-shrink:0;margin-top:2px;position:relative;
+    }
+    .step-num::after{
+      content:'';position:absolute;top:36px;left:50%;transform:translateX(-50%);
+      width:2px;height:calc(100% + 2px);background:var(--border);pointer-events:none;
+    }
+    .steps .step:last-child .step-num::after{display:none}
+    .step-body{display:flex;flex-direction:column;gap:14px;padding-bottom:14px}
+    .step-body p,.step-body h3,.step-body ul,.step-body .code-block,.step-body .callout{margin:0}
+    .step-body h3{font-size:1.05em}
+
+    /* ── CODE BLOCKS ─────────────────────────────────────── */
+    .code-block{background:var(--code-bg);border:1px solid var(--code-border);border-radius:8px;overflow:hidden;font-size:.86em}
+    .code-header{display:flex;align-items:center;justify-content:space-between;padding:7px 13px;background:rgba(76,175,80,.06);border-bottom:1px solid var(--code-border)}
+    .code-lang{font-size:.72em;color:var(--muted);letter-spacing:1px;font-weight:600;text-transform:uppercase}
+    .copy-btn{
+      background:none;border:1px solid var(--border);color:var(--muted);
+      padding:2px 9px;border-radius:4px;cursor:pointer;font-size:.76em;
+      transition:color .15s,border-color .15s;font-family:inherit;
+    }
+    .copy-btn:hover{color:var(--primary);border-color:var(--primary)}
+    pre{padding:14px;overflow-x:auto;line-height:1.6;margin:0}
+    code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;color:var(--code-text);font-size:.94em}
+    code .c{color:#999;font-style:italic}
+    code .v{color:var(--code-val)}
+    code .k{color:var(--info)}
+    .inline-code{background:var(--code-bg);border:1px solid var(--code-border);border-radius:4px;padding:1px 5px;font-family:'SFMono-Regular',Consolas,monospace;font-size:.83em;color:var(--code-text)}
+
+    /* ── CALLOUTS ────────────────────────────────────────── */
+    .callout{border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start}
+    .callout-icon{flex-shrink:0;margin-top:1px;font-size:1em}
+    .callout-body{flex:1}
+    .callout-body p{margin:0;font-size:.92em}
+    .callout-body p+p{margin-top:7px}
+    .callout.tip{background:var(--tip-bg);border:1px solid rgba(76,175,80,.3);border-left:4px solid var(--primary)}
+    .callout.warning{background:var(--warn-bg);border:1px solid rgba(255,193,7,.3);border-left:4px solid var(--accent)}
+    .callout.info{background:var(--info-bg);border:1px solid rgba(0,120,212,.2);border-left:4px solid var(--info)}
+    .callout.danger{background:rgba(233,30,99,.07);border:1px solid rgba(233,30,99,.2);border-left:4px solid var(--danger)}
+
+    /* ── OS TABS ─────────────────────────────────────────── */
+    .os-section{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:22px;box-shadow:var(--shadow)}
+    .os-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--table-hdr)}
+    .os-tab{
+      flex:1;padding:13px 18px;cursor:pointer;font-weight:600;font-size:.88em;
+      transition:all .2s;display:flex;align-items:center;gap:7px;justify-content:center;
+      border:none;background:none;color:var(--muted);font-family:inherit;
+      border-bottom:3px solid transparent;margin-bottom:-1px;
+    }
+    .os-tab.win.active{color:var(--info);border-bottom-color:var(--info);background:var(--card-bg)}
+    .os-tab.linux.active{color:var(--linux);border-bottom-color:var(--linux);background:var(--card-bg)}
+    .os-tab:hover{background:rgba(76,175,80,.04)}
+    .os-pane{display:none;padding:26px}
+    .os-pane.active{display:block}
+
+    /* ── CHECKLIST ───────────────────────────────────────── */
+    .checklist{list-style:none;padding:0}
+    .checklist li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.93em;padding-left:0}
+    .checklist li::before{content:none}
+    .checklist li:last-child{border-bottom:none}
+    .check-box{
+      width:20px;height:20px;border:2px solid var(--primary);border-radius:4px;
+      flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;
+      cursor:pointer;transition:background .15s;
+    }
+    .check-box:hover{background:rgba(76,175,80,.1)}
+    .check-box.done{background:var(--primary)}
+    .check-box.done::after{content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;font-size:.6em;color:#fff}
+
+    /* ── POOL BOX ────────────────────────────────────────── */
+    .pool-config{background:var(--card-bg);border:2px solid var(--primary);border-radius:var(--radius);padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+    .pool-config h4{font-size:.88em;color:var(--primary);margin-bottom:14px;letter-spacing:.5px;font-weight:700}
+    .pool-row{display:grid;grid-template-columns:100px 1fr;gap:5px 14px;align-items:center;margin-bottom:10px}
+    .pool-label{font-size:.78em;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+    .pool-value{
+      background:var(--code-bg);border:1px solid var(--code-border);border-radius:6px;
+      padding:9px 13px;font-family:'SFMono-Regular',Consolas,monospace;font-size:.88em;
+      color:var(--code-text);cursor:pointer;
+      transition:border-color .15s,box-shadow .15s;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .pool-value:hover{border-color:var(--primary);box-shadow:0 0 0 2px rgba(76,175,80,.15)}
+    .pool-value.highlight{color:var(--code-val);font-weight:600}
+    .copy-icon{color:var(--muted);font-size:.82em}
+
+    /* ── DOWNLOAD BUTTONS ────────────────────────────────── */
+    .dl-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+    .dl-btn{padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.88em;display:inline-flex;align-items:center;gap:7px;transition:transform .2s,box-shadow .2s}
+    .dl-btn:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+    .dl-btn.win{background:rgba(0,120,212,.08);border:1px solid rgba(0,120,212,.3);color:var(--info)}
+    .dl-btn.linux{background:rgba(229,92,0,.08);border:1px solid rgba(229,92,0,.3);color:var(--linux)}
+    .dl-btn.raspi{background:rgba(76,175,80,.08);border:1px solid rgba(76,175,80,.25);color:var(--primary)}
+    .dl-btn.hash{background:rgba(156,39,176,.07);border:1px solid rgba(156,39,176,.25);color:#7B1FA2}
+
+    /* ── SECURITY SNAPSHOT ───────────────────────────────── */
+    .security-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+    .sec-card{
+      background:var(--code-bg);border:1px solid var(--code-border);
+      border-radius:var(--radius-sm);padding:16px;text-align:center;
+    }
+    .sec-card i{font-size:1.6em;color:var(--primary);margin-bottom:8px;display:block}
+    .sec-card strong{display:block;font-size:.88em;color:var(--heading);margin-bottom:4px}
+    .sec-card span{font-size:.8em;color:var(--muted);line-height:1.4}
+
+    /* ── TOKENOMICS CHART ────────────────────────────────── */
+    .chart-container{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;max-width:680px;margin:18px auto 0}
+    .tokenomics-chart{
+      aspect-ratio:1;width:100%;border-radius:50%;position:relative;
+      background:
+        radial-gradient(circle,var(--card-bg) 0 47%,transparent 48%),
+        conic-gradient(#FFC107 0 5%,#4CAF50 5% 30%,#8BC34A 30% 100%);
+    }
+    .chart-center{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);font-weight:700;color:var(--text);font-size:.9em;text-align:center;line-height:1.2}
+    .legend li:nth-child(1)::before{color:#FFC107}
+    .legend li:nth-child(2)::before{color:#4CAF50}
+    .legend li:nth-child(3)::before{color:#8BC34A}
+    .legend li{font-size:.9em;margin-bottom:8px}
+
+    /* ── TROUBLESHOOT ────────────────────────────────────── */
+    .ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .ts-card{background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:16px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+    .ts-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+    .ts-problem{font-size:.88em;font-weight:600;color:var(--code-val);margin-bottom:7px;display:flex;align-items:center;gap:5px}
+    .ts-problem::before{content:'\f071';font-family:'Font Awesome 6 Free';font-weight:900;font-size:.78em;color:var(--accent)}
+    .ts-solution{font-size:.88em;color:var(--muted);line-height:1.6}
+
+    /* ── SOCIAL / FOOTER ─────────────────────────────────── */
+    .social-icons{display:flex;justify-content:center;gap:18px;margin:28px 0;flex-wrap:wrap}
+    .social-icons a{color:var(--primary);text-decoration:none;transition:color var(--speed),transform var(--speed);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    .social-icons a:hover{color:var(--secondary);transform:scale(1.1)}
+    .social-icons i{font-size:1.9em}
+    .footer{width:100%;text-align:center;margin-top:50px;padding-top:28px;border-top:1px solid var(--border);color:var(--muted)}
+    .footer p{font-size:.88em;margin-bottom:9px}
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width:1024px){.container{padding:50px 24px}.content-col{margin-right:28px}.sidebar{width:220px}}
+    @media (max-width:768px){
+      html{scroll-padding-top:20px}
+      .crypto-ticker{position:static;height:auto}
+      .crypto-ticker-track{animation:none;flex-wrap:wrap;justify-content:center;padding:6px 10px;white-space:normal}
+      .crypto-item{padding:3px 10px}
+      .ticker{position:static}
+      .hero{margin-top:0;min-height:540px}
+      .hero-overlay{min-height:540px;padding:70px 18px 80px}
+      .container{padding:38px 18px;flex-direction:column}
+      .content-col{margin-right:0;max-width:100%}
+      .sidebar{width:100%;position:relative;top:0;margin-bottom:32px;max-height:none}
+      .sidebar .logo-wrap{text-align:center}
+      .sidebar .logo-wrap img{max-width:240px}
+      .sidebar-toggle{display:flex}
+      .sidebar-nav.collapsed{display:none}
+      .btn-group{flex-direction:column;align-items:center}
+      .button{width:100%;max-width:360px}
+      .chart-container{grid-template-columns:1fr}
+      .tokenomics-chart{max-width:220px;margin:0 auto}
+      .security-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:600px){
+      .ts-grid{grid-template-columns:1fr}
+      .pool-row{grid-template-columns:80px 1fr}
+      .os-pane{padding:18px 14px}
+      .emission-labels{grid-template-columns:1fr 1fr 1fr}
+      .emission-labels span{font-size:.7em}
+    }
+    @media (max-width:480px){
+      h1{font-size:2.15em}h2{font-size:1.55em}
+      p,ul li{font-size:.97em}
+      section.card,.card{padding:18px}
+      .security-grid{grid-template-columns:1fr}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+      .hero-video{display:none}
+      .hero{background:linear-gradient(135deg,#2E7D32,#1B5E20)}
+      .button:hover,section.card:hover,.card:hover,.ts-card:hover,.dl-btn:hover,.social-icons a:hover,.theme-fab:hover{transform:none}
+    }
+    @media print{
+      .crypto-ticker,.ticker,.hero-video,.skip-link,.social-icons,.btn-group,.check-box,.copy-btn,.os-tabs,.theme-fab,#back-top,#progress-bar,.sidebar-toggle{display:none !important}
+      .hero,.hero-overlay{min-height:auto;background:#2E7D32 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .container{padding-top:0;display:block}
+      .sidebar{position:relative;top:0;width:100%;margin-bottom:18px}
+      .content-col{max-width:100%;margin-right:0;display:block}
+      section.card,.card,.ts-card,.config-table,.os-section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}
+      .os-pane{display:block !important}
+      a[href]::after{content:" (" attr(href) ")";font-size:.78em;color:#666}
+      a[href^="#"]::after{content:""}
+    }
+  </style>
+</head>
+<body>
+  <!-- Reading progress -->
+  <div id="progress-bar" aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+  <!-- Copy toast -->
+  <div id="copy-announce" aria-live="polite" aria-atomic="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <button class="theme-fab" id="themeToggle" aria-label="Toggle dark mode">
+    <i class="fas fa-moon" aria-hidden="true"></i>
+  </button>
+  <button id="back-top" aria-label="Back to top" title="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- CRYPTO TICKER -->
+  <div class="crypto-ticker" role="marquee" aria-label="Top 25 cryptocurrency prices">
+    <div class="crypto-ticker-track" id="cryptoTickerTrack">
+      <span class="crypto-item" style="color:var(--muted)">Loading crypto prices…</span>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker" role="region" aria-label="Site announcements">
+    <a class="btn" href="https://cannacoin.org/whitepaper.pdf" rel="noopener noreferrer" target="_blank" referrerpolicy="no-referrer"><i class="fas fa-file-pdf" aria-hidden="true"></i> Whitepaper PDF</a>
+    <a class="btn btn-pink" href="https://discord.gg/zEQcGdSXrw" rel="noopener noreferrer" target="_blank" referrerpolicy="no-referrer"><i class="fas fa-gift" aria-hidden="true"></i> FREE COINS</a>
+    <span><i class="fas fa-coins" aria-hidden="true"></i> Mining Pool: <a href="https://zalmex.online/" rel="noopener noreferrer" target="_blank" referrerpolicy="no-referrer"><i class="fas fa-fish" aria-hidden="true"></i> Zalmex</a></span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Smoke by Cannacoin hero">
+    <video class="hero-video" id="heroVideo" autoplay loop muted playsinline
+      poster="hero-poster.jpg" preload="metadata" aria-hidden="true">
+      <source src="cannabis-intro.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay">
+      <div class="hero-inner">
+        <span class="status-note"><i class="fas fa-seedling" aria-hidden="true"></i> Layer-1 Scrypt Hybrid PoW/PoS Algorithm</span>
+        <h1>Smoke by Cannacoin&#8482;</h1>
+        <p>A decentralized blockchain for the cannabis industry — peer-to-peer payments, provenance, and a complete Scrypt ASIC mining tutorial for the Zalmex pool.</p>
+        <div class="btn-group" role="group" aria-label="Wallet download links">
+          <a class="button" href="https://cannacoin.org/downloads/smoke/v1.0.0/smoke-1.0.0-win64.zip" rel="noopener noreferrer"><i class="fab fa-windows" aria-hidden="true"></i> Windows Wallet</a>
+          <a class="button" href="https://cannacoin.org/downloads/smoke/v1.0.0/smoke-1.0.0-linux-x86_64.zip" rel="noopener noreferrer"><i class="fab fa-linux" aria-hidden="true"></i> Linux Wallet</a>
+          <a class="button" href="https://cannacoin.org/downloads/smoke/v1.0.0/smoke-1.0.0-raspi-arm64.zip" rel="noopener noreferrer"><i class="fas fa-microchip" aria-hidden="true"></i> Raspberry Pi Wallet</a>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Algorithm: <strong>Scrypt</strong></span>
+          <span class="pill">Block Time: <strong>1 min</strong></span>
+          <span class="pill">PoW Reward: <strong>50 SMOKE</strong></span>
+          <span class="pill">PoS Reward: <strong>21 SMOKE</strong></span>
+          <span class="pill">Supply: <strong>420,000,069</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- SIDEBAR -->
+    <nav class="sidebar" aria-label="Table of Contents">
+      <div class="logo-wrap">
+        <img src="cannacoin-logo.png" alt="Cannacoin — Decentralized cannabis blockchain" width="200" height="200" loading="lazy">
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-expanded="true" aria-controls="sidebarNav">
+        <i class="fas fa-list" aria-hidden="true"></i> Contents
+        <i class="fas fa-chevron-down" aria-hidden="true" style="margin-left:auto"></i>
+      </button>
+      <ul id="sidebarNav" class="sidebar-nav" role="list">
+        <li><i class="fas fa-circle-info" aria-hidden="true"></i><a href="#risk-notice">Risk Notice</a></li>
+        <li><i class="fas fa-file-alt" aria-hidden="true"></i><a href="#abstract">Abstract</a></li>
+        <li><i class="fas fa-book-open" aria-hidden="true"></i><a href="#introduction">Introduction</a></li>
+        <li><i class="fas fa-cogs" aria-hidden="true"></i><a href="#specs">Key Specifications</a></li>
+        <li><i class="fas fa-chart-pie" aria-hidden="true"></i><a href="#tokenomics">Tokenomics</a></li>
+        <li><i class="fas fa-shield-halved" aria-hidden="true"></i><a href="#wallet-safety">Wallet Safety</a></li>
+        <li>
+          <i class="fas fa-microchip" aria-hidden="true"></i><a href="#mining-tutorial">Mining Tutorial</a>
+          <ul class="nav-group" role="list">
+            <li><i class="fas fa-list-check" aria-hidden="true"></i><a href="#prerequisites">Prerequisites</a></li>
+            <li><i class="fas fa-wallet" aria-hidden="true"></i><a href="#wallet-setup">1 · Wallet Setup</a></li>
+            <li><i class="fas fa-network-wired" aria-hidden="true"></i><a href="#node-config">2 · Node Config</a></li>
+            <li><i class="fas fa-server" aria-hidden="true"></i><a href="#asic-setup">3 · ASIC Setup</a></li>
+            <li><i class="fas fa-swimming-pool" aria-hidden="true"></i><a href="#pool-config">4 · Pool Config</a></li>
+            <li><i class="fas fa-chart-line" aria-hidden="true"></i><a href="#monitoring">5 · Monitoring</a></li>
+            <li><i class="fas fa-coins" aria-hidden="true"></i><a href="#staking">6 · Staking</a></li>
+            <li><i class="fas fa-wrench" aria-hidden="true"></i><a href="#troubleshoot">Troubleshooting</a></li>
+            <li><i class="fas fa-bookmark" aria-hidden="true"></i><a href="#quick-ref">Quick Reference</a></li>
+          </ul>
+        </li>
+        <li><i class="fas fa-lock" aria-hidden="true"></i><a href="#security">Security Model</a></li>
+        <li><i class="fas fa-lightbulb" aria-hidden="true"></i><a href="#proposed">Proposed Features</a></li>
+        <li><i class="fas fa-flag-checkered" aria-hidden="true"></i><a href="#conclusion">Conclusion</a></li>
+        <li><i class="fas fa-question-circle" aria-hidden="true"></i><a href="#faq">FAQ</a></li>
+        <li><i class="fas fa-table-list" aria-hidden="true"></i><a href="#full-params">Full Parameters</a></li>
+      </ul>
+    </nav>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="content-col">
+      <main class="main-content" id="main-content">
+
+        <!-- ── RISK NOTICE ── -->
+        <section class="card risk-card" id="risk-notice" aria-labelledby="risk-heading">
+          <h2 id="risk-heading"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Risk Notice</h2>
+          <p>Information on this page is educational and community-focused. It is <strong>not</strong> financial, investment, legal, tax, or cannabis-compliance advice. Cryptocurrency values, mining economics, and staking returns are variable and not guaranteed. Cannabis laws vary by jurisdiction — consult appropriate legal counsel before participating.</p>
+        </section>
+
+        <!-- ── ABSTRACT ── -->
+        <section class="card" id="abstract" aria-labelledby="abstract-heading">
+          <h2 id="abstract-heading">Abstract</h2>
+          <p>The global cannabis industry faces regulatory fragmentation that limits conventional banking access, compelling reliance on inefficient cash-based operations. Smoke by Cannacoin&#8482; introduces a hybrid Proof-of-Work / Proof-of-Stake blockchain purpose-built to address this through censorship-resistant peer-to-peer payments.</p>
+          <p>Built on Blackcoin 13.2's Scrypt algorithm, Smoke has a <strong>fixed supply of 420,000,069 SMOKE</strong>: a 5% genesis premine (21,000,003 SMOKE), PoW issuance of 105,120,000 SMOKE over 2,102,400 blocks at 50 SMOKE/block, and PoS issuance of 293,880,066 SMOKE at 21 SMOKE/block (~26.6 years). 5% of each PoS block reward (1.05 SMOKE) is directed to a community treasury address; the remaining 19.95 SMOKE accrues to the staker.</p>
+          <div class="callout info" style="margin-top:12px">
+            <div class="callout-icon"><i class="fas fa-flask" aria-hidden="true"></i></div>
+            <div class="callout-body"><p><strong>Proposed features</strong> — seed-to-sale tracking, inventory NFTs, privacy-focused metadata, and collateralized lending — are roadmap concepts. They are clearly labelled throughout this page and should not be treated as current functionality unless confirmed by official release notes.</p></div>
+          </div>
+        </section>
+
+        <!-- ── INTRODUCTION ── -->
+        <section class="card" id="introduction" aria-labelledby="intro-heading">
+          <h2 id="intro-heading">Introduction</h2>
+          <p>Cannabis businesses in legalised jurisdictions routinely operate without access to banking, credit card processing, or digital payment infrastructure. In the United States, federal Schedule I classification under the Controlled Substances Act creates a regulatory conflict that prevents most banks from servicing the sector. The result: an industry largely operating in cash, with elevated security risk and limited auditability.</p>
+          <p>Smoke offers a blockchain-native alternative: peer-to-peer electronic payments secured by cryptographic consensus rather than institutional intermediaries. Key design properties include:</p>
+          <ul role="list">
+            <li>1-minute block intervals for low-latency payment confirmation</li>
+            <li>Fixed terminal supply — no perpetual inflation after PoS emission ends</li>
+            <li>Hybrid PoW/PoS transition providing bootstrapping security then long-term energy efficiency</li>
+            <li>12-confirmation finality (~12 minutes) for high-value settlements</li>
+            <li>SPV support for lightweight point-of-sale clients</li>
+          </ul>
+        </section>
+
+        <!-- ── KEY SPECIFICATIONS ── -->
+        <section class="card" id="specs" aria-labelledby="specs-heading">
+          <h2 id="specs-heading">Key Specifications</h2>
+          <div class="table-wrap" role="region" aria-label="Protocol specifications" tabindex="0">
+            <table class="config-table" aria-labelledby="specs-heading">
+              <caption class="sr-only">Smoke by Cannacoin technical specifications</caption>
+              <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Algorithm</td><td>Scrypt PoW/PoS</td><td>Blackcoin 13.2 codebase</td></tr>
+                <tr><td>Coin Name / Ticker</td><td>Smoke / SMOKE</td><td></td></tr>
+                <tr><td>Address Prefix</td><td>S (mainnet), T (testnet)</td><td>Base58Check encoded</td></tr>
+                <tr><td>P2P Port</td><td>23414</td><td>Inter-node communication</td></tr>
+                <tr><td>RPC Port</td><td>23413</td><td>Local JSON-RPC</td></tr>
+                <tr><td>PoW Block Reward</td><td>50 SMOKE</td><td>Constant; no halving</td></tr>
+                <tr><td>PoW End Block</td><td>2,102,400</td><td>~4 years at target spacing</td></tr>
+                <tr><td>PoS Block Reward</td><td>21 SMOKE</td><td>Flat per block (not %-of-stake)</td></tr>
+                <tr><td>PoS Treasury Cut</td><td>1.05 SMOKE/block (5%)</td><td>Auto-directed to community address</td></tr>
+                <tr><td>Min Stake Age</td><td>8 hours</td><td>480 blocks at target spacing</td></tr>
+                <tr><td>Max Stake Age</td><td>Unlimited</td><td>Coin age accrues indefinitely</td></tr>
+                <tr><td>Coinbase Maturity</td><td>100 blocks + 1 confirmation</td><td>~101 minutes before spendable</td></tr>
+                <tr><td>Block Spacing</td><td>60 seconds (1 min)</td><td>1,440 blocks/day</td></tr>
+                <tr><td>Difficulty Retarget</td><td>Every 120 blocks</td><td>~120 minutes of target time</td></tr>
+                <tr><td>Confirmations</td><td>12 blocks</td><td>~12 minutes; recommended for finality</td></tr>
+                <tr><td>Seed Node</td><td>cannacoin.duckdns.org</td><td>Hardcoded bootstrap</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ── TOKENOMICS ── -->
+        <section class="card" id="tokenomics" aria-labelledby="tokenomics-heading">
+          <h2 id="tokenomics-heading">Tokenomics</h2>
+
+          <!-- Emission phase bar -->
+          <h3 style="margin-top:0;margin-bottom:8px">Supply Distribution</h3>
+          <div class="emission-bar-wrap">
+            <div class="emission-bar" role="img" aria-label="Supply distribution: 5% Premine, 25% PoW, 70% PoS">
+              <div class="em-seg premine" title="Premine: 21,000,003 SMOKE (5%)">5%<br>Pre</div>
+              <div class="em-seg pow" title="PoW: 105,120,000 SMOKE (25%)">PoW 25%</div>
+              <div class="em-seg pos" title="PoS: 293,880,066 SMOKE (70%)">PoS Staking — 70%</div>
+            </div>
+            <div class="emission-labels" aria-hidden="true">
+              <span>Premine<br>21M SMOKE</span>
+              <span>PoW Mining<br>105.1M SMOKE<br>~4 years</span>
+              <span>PoS Staking<br>293.9M SMOKE<br>~26.6 years</span>
+            </div>
+          </div>
+
+          <ul role="list" style="margin-top:22px">
+            <li><strong>Total Supply:</strong> 420,000,069 SMOKE (fixed terminal cap)</li>
+            <li><strong>Premine (5%):</strong> 21,000,003 SMOKE — 40% development, 30% marketing, 30% community</li>
+            <li><strong>PoW Distribution:</strong> 105,120,000 SMOKE over 2,102,400 blocks at 50/block</li>
+            <li><strong>PoS Distribution:</strong> 293,880,066 SMOKE over ~13,994,289 blocks at 21/block (~26.6 years)</li>
+            <li><strong>Community Treasury:</strong> 5% of every PoS block reward (1.05 SMOKE/block, auto-directed at protocol level)</li>
+            <li><strong>Net Staker Reward:</strong> 19.95 SMOKE per successfully produced PoS block</li>
+          </ul>
+
+          <div class="chart-container">
+            <div class="tokenomics-chart" role="img" aria-label="Donut chart: 5% Premine, 25% PoW, 70% PoS">
+              <span class="chart-center" aria-hidden="true">SMOKE<br>420M</span>
+            </div>
+            <ul class="legend" role="list">
+              <li>Premine: <strong>5%</strong> (21,000,003)</li>
+              <li>PoW Distribution: <strong>25%</strong> (105,120,000)</li>
+              <li>PoS Distribution: <strong>70%</strong> (293,880,066)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ── WALLET SAFETY ── -->
+        <section class="card" id="wallet-safety" aria-labelledby="safety-heading">
+          <h2 id="safety-heading">Wallet Safety</h2>
+          <p>Download wallet software only from the official project links below. Verify checksums before installing. Never install wallet files sent by direct message or from unofficial mirrors, and never share seed phrases or private keys with anyone — including pool support staff.</p>
+          <div class="dl-buttons">
+            <a class="dl-btn win" href="https://cannacoin.org/downloads/smoke/v1.0.0/smoke-1.0.0-win64.zip" rel="noopener noreferrer"><i class="fab fa-windows" aria-hidden="true"></i> Windows</a>
+            <a class="dl-btn linux" href="https://cannacoin.org/downloads/smoke/v1.0.0/smoke-1.0.0-linux-x86_64.zip" rel="noopener noreferrer"><i class="fab fa-linux" aria-hidden="true"></i> Linux x86_64</a>
+            <a class="dl-btn raspi" href="https://cannacoin.org/downloads/smoke/v1.0.0/smoke-1.0.0-raspi-arm64.zip" rel="noopener noreferrer"><i class="fas fa-microchip" aria-hidden="true"></i> Raspberry Pi ARM64</a>
+            <a class="dl-btn hash" href="https://cannacoin.org/downloads/smoke/v1.0.0/SHA256SUMS.txt" rel="noopener noreferrer"><i class="fas fa-fingerprint" aria-hidden="true"></i> SHA256SUMS.txt</a>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SHA-256 Checksums — v1.0.0</span><button class="copy-btn" type="button" aria-label="Copy checksums">Copy</button></div>
+            <pre><code>e595998f4b5ba53ad611e8f81d1435865f75165239524dd068fce7a52b76eac8  smoke-1.0.0-win64.zip
+fea7711ce49ada245a4b4a5be4dbf10c63c30b6dc3c83571a95820367d9707cb  smoke-1.0.0-linux-x86_64.zip
+46393c73d31e77dd408c8d94fb30d0c27e74dc3ed27d2fecca8d633cb472bb38  smoke-1.0.0-raspi-arm64.zip</code></pre>
+          </div>
+          <div class="callout warning" style="margin-top:14px">
+            <div class="callout-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
+            <div class="callout-body"><p>A hash mismatch means the file was corrupted or tampered with. Delete it immediately, re-download from the official link, and verify again. Report persistent mismatches in the <a href="https://discord.gg/zEQcGdSXrw" rel="noopener noreferrer" target="_blank">Discord</a> immediately.</p></div>
+          </div>
+        </section>
+
+        <!-- ── MINING INTRO ── -->
+        <section class="card mining-intro-card" id="mining-tutorial" aria-labelledby="mining-title">
+          <h2 id="mining-title"><i class="fas fa-microchip" aria-hidden="true"></i> Mining Tutorial</h2>
+          <p>Mine <strong>Smoke ($SMOKE)</strong> with a Scrypt ASIC on <a href="https://zalmex.online" rel="noopener noreferrer" target="_blank">Zalmex.online</a> — step-by-step for Windows and Linux, from wallet setup and hash verification to confirmed payouts and optional staking.</p>
+          <div class="pill-row">
+            <span class="pill">Algorithm: <strong>Scrypt</strong></span>
+            <span class="pill">Pool: <strong>zalmex.online</strong></span>
+            <span class="pill">Port: <strong>3433</strong></span>
+            <span class="pill">Password: <strong>c=SMOKE</strong></span>
+            <span class="pill">Payouts: <strong>Hourly</strong></span>
+            <span class="pill">Min: <strong>0.001 SMOKE</strong></span>
+          </div>
+        </section>
+
+        <!-- ── PREREQUISITES ── -->
+        <section class="card" id="prerequisites" aria-labelledby="prereq-heading">
+          <h2 id="prereq-heading">Prerequisites <span class="tag-both">BOTH PLATFORMS</span></h2>
+          <p>Confirm everything on this checklist before starting. Checked items are saved in your browser.</p>
+          <ul class="checklist" id="checklist" role="list" aria-label="Prerequisites checklist">
+            <li><span class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Toggle: Scrypt ASIC"></span><span>A Scrypt-compatible ASIC miner (Antminer L3+, L7, Goldshell Mini-Doge, Innosilicon A6+, etc.)</span></li>
+            <li><span class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Toggle: Ethernet"></span><span>ASIC connected via Ethernet to your router (ASICs do not use Wi-Fi)</span></li>
+            <li><span class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Toggle: Same network computer"></span><span>A computer on the same local network as the ASIC</span></li>
+            <li><span class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Toggle: Wallet downloaded"></span><span>SMOKE wallet downloaded from official links at <a href="https://cannacoin.org">cannacoin.org</a></span></li>
+            <li><span class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Toggle: Hash verified"></span><span>SHA256 hash verified against <a href="https://cannacoin.org/downloads/smoke/v1.0.0/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank">SHA256SUMS.txt</a> <strong>before running anything</strong></span></li>
+            <li><span class="check-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Toggle: Internet connection"></span><span>Internet connection on the wallet machine for blockchain sync</span></li>
+          </ul>
+          <div class="callout warning" style="margin-top:14px" role="alert">
+            <div class="callout-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
+            <div class="callout-body">
+              <p><strong>Never run unverified wallet software.</strong> Always compare your download's hash against <a href="https://cannacoin.org/downloads/smoke/v1.0.0/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank">SHA256SUMS.txt</a> before executing. A mismatched hash means the file has been tampered with or corrupted — delete it and re-download.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── STEP 1: WALLET SETUP ── -->
+        <section class="card" id="wallet-setup" aria-labelledby="ws-heading">
+          <h2 id="ws-heading"><span class="num">1</span> Wallet Setup &amp; Sync</h2>
+          <p>Your Smoke wallet generates the receiving address where Zalmex will send mined coins. Follow the steps for your OS.</p>
+          <div class="os-section">
+            <div class="os-tabs" role="tablist" aria-label="Operating system">
+              <button class="os-tab win active" id="tab-ws-win" role="tab" aria-selected="true" aria-controls="pane-ws-win" type="button"><span class="os-icon"><i class="fab fa-windows" aria-hidden="true"></i></span> Windows</button>
+              <button class="os-tab linux" id="tab-ws-linux" role="tab" aria-selected="false" aria-controls="pane-ws-linux" type="button"><span class="os-icon"><i class="fab fa-linux" aria-hidden="true"></i></span> Linux / Raspberry Pi</button>
+            </div>
+            <div id="pane-ws-win" class="os-pane active" role="tabpanel" aria-labelledby="tab-ws-win">
+              <ol class="steps">
+                <li class="step">
+                  <div class="step-num">1</div>
+                  <div class="step-body">
+                    <h3>Verify the Download</h3>
+                    <p>Open <strong>PowerShell</strong> and run the following. Compare the output hash to the value in <a href="https://cannacoin.org/downloads/smoke/v1.0.0/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank">SHA256SUMS.txt</a>.</p>
+                    <div class="code-block">
+                      <div class="code-header"><span class="code-lang">PowerShell</span><button class="copy-btn" type="button" aria-label="Copy code">Copy</button></div>
+                      <pre><code><span class="c"># Replace filename if yours differs</span>
+Get-FileHash smoke-1.0.0-win64.zip -Algorithm SHA256</code></pre>
+                    </div>
+                    <div class="callout warning">
+                      <div class="callout-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
+                      <div class="callout-body"><p>Hash mismatch = delete the file immediately. Do not open or run it under any circumstances.</p></div>
+                    </div>
+                  </div>
+                </li>
+                <li class="step">
+                  <div class="step-num">2</div>
+                  <div class="step-body">
+                    <h3>Extract &amp; Install</h3>
+                    <p>Right-click <span class="inline-code">smoke-1.0.0-win64.zip</span> → <strong>Extract All…</strong> → choose a destination (e.g. <span class="inline-code">C:\Smoke\</span>). Open the folder and launch <span class="inline-code">smoke-qt.exe</span>.</p>
+                  </div>
+                </li>
+                <li class="step">
+                  <div class="step-num">3</div>
+                  <div class="step-body">
+                    <h3>Let It Sync</h3>
+                    <p>First launch downloads the full blockchain. The progress bar at the bottom shows remaining blocks. This can take several minutes to a few hours depending on network speed.</p>
+                  </div>
+                </li>
+                <li class="step">
+                  <div class="step-num">4</div>
+                  <div class="step-body">
+                    <h3>Copy Your Receive Address</h3>
+                    <p>Click the <strong>Receive</strong> tab → <strong>Request Payment</strong>. Your mainnet SMOKE address <strong>always begins with a capital "S"</strong>. Copy it — you will need it for pool configuration.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div id="pane-ws-linux" class="os-pane" role="tabpanel" aria-labelledby="tab-ws-linux">
+              <ol class="steps">
+                <li class="step">
+                  <div class="step-num">1</div>
+                  <div class="step-body">
+                    <h3>Verify the Download</h3>
+                    <p>Place <span class="inline-code">SHA256SUMS.txt</span> and your downloaded zip in the same directory, then run:</p>
+                    <div class="code-block">
+                      <div class="code-header"><span class="code-lang">Bash</span><button class="copy-btn" type="button" aria-label="Copy code">Copy</button></div>
+                      <pre><code>sha256sum -c SHA256SUMS.txt</code></pre>
+                    </div>
+                    <p>You should see <span class="inline-code">OK</span> next to your file. Any other result — do not proceed.</p>
+                  </div>
+                </li>
+                <li class="step">
+                  <div class="step-num">2</div>
+                  <div class="step-body">
+                    <h3>Extract &amp; Launch</h3>
+                    <div class="code-block">
+                      <div class="code-header"><span class="code-lang">Bash</span><button class="copy-btn" type="button" aria-label="Copy code">Copy</button></div>
+                      <pre><code><span class="c"># For Raspberry Pi, replace linux-x86_64 with raspi-arm64</span>
+unzip smoke-1.0.0-linux-x86_64.zip
+cd smoke
+chmod +x smoke-qt smoked smoke-cli
+./smoke-qt</code></pre>
+                    </div>
+                  </div>
+                </li>
+                <li class="step">
+                  <div class="step-num">3</div>
+                  <div class="step-body">
+                    <h3>Headless / Daemon Mode</h3>
+                    <p>For server or Pi setups without a display, use the daemon directly:</p>
+                    <div class="code-block">
+                      <div class="code-header"><span class="code-lang">Bash</span><button class="copy-btn" type="button" aria-label="Copy code">Copy</button></div>
+                      <pre><code>./smoked -daemon
+./smoke-cli getinfo        <span class="c"># check sync status</span>
+./smoke-cli getnewaddress  <span class="c"># generate receive address</span></code></pre>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── STEP 2: NODE CONFIG ── -->
+        <section class="card" id="node-config" aria-labelledby="nc-heading">
+          <h2 id="nc-heading"><span class="num">2</span> Configure Your Node <span class="tag-both">BOTH PLATFORMS</span></h2>
+          <p>Create a <span class="inline-code">smoke.conf</span> file so your wallet connects to the seed node and syncs efficiently.</p>
+          <div class="table-wrap" role="region" aria-label="Config file paths">
+            <table class="config-table" aria-label="Config file location by OS">
+              <thead><tr><th scope="col">OS</th><th scope="col">Path</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Windows</td><td>%APPDATA%\Smoke\smoke.conf</td><td>Paste into Explorer address bar</td></tr>
+                <tr><td>Linux / Pi</td><td>~/.smoke/smoke.conf</td><td>Hidden dir — use <span class="inline-code">nano ~/.smoke/smoke.conf</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">smoke.conf</span><button class="copy-btn" type="button" aria-label="Copy config">Copy</button></div>
+            <pre><code>rpcuser=<span class="v">smokeuser</span>
+rpcpassword=<span class="v">changeme_strong_password</span>
+daemon=<span class="v">1</span>
+listen=<span class="v">1</span>
+server=<span class="v">1</span>
+addnode=<span class="v">cannacoin.duckdns.org</span>
+rpcport=<span class="v">23413</span>
+port=<span class="v">23414</span></code></pre>
+          </div>
+          <div class="callout tip">
+            <div class="callout-icon"><i class="fas fa-key" aria-hidden="true"></i></div>
+            <div class="callout-body"><p>Use a strong, unique <span class="inline-code">rpcpassword</span>. This password protects the local RPC interface — a weak password on a networked machine is a security risk. The RPC interface listens only on <span class="inline-code">127.0.0.1</span> by default.</p></div>
+          </div>
+        </section>
+
+        <!-- ── STEP 3: ASIC SETUP ── -->
+        <section class="card" id="asic-setup" aria-labelledby="asic-heading">
+          <h2 id="asic-heading"><span class="num">3</span> Find &amp; Access Your ASIC <span class="tag-both">BOTH PLATFORMS</span></h2>
+          <p>Your Scrypt ASIC is managed through a web browser. Find its local IP address using <strong>Advanced IP Scanner</strong> (Windows) or <span class="inline-code">nmap -sn 192.168.1.0/24</span> (Linux), then navigate to that IP in a browser.</p>
+          <div class="table-wrap" role="region" aria-label="Default ASIC credentials">
+            <table class="config-table" aria-label="Default ASIC login credentials">
+              <thead><tr><th scope="col">Hardware</th><th scope="col">Default Username</th><th scope="col">Default Password</th></tr></thead>
+              <tbody>
+                <tr><td>Bitmain Antminer</td><td>root</td><td>root</td></tr>
+                <tr><td>Goldshell</td><td>—</td><td>(set on first login)</td></tr>
+                <tr><td>Innosilicon</td><td>admin</td><td>admin</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warning">
+            <div class="callout-icon"><i class="fas fa-lock" aria-hidden="true"></i></div>
+            <div class="callout-body"><p><strong>Change default credentials</strong> immediately after first login. Default ASIC passwords are publicly documented — leaving them unchanged exposes your miner to local network attacks.</p></div>
+          </div>
+        </section>
+
+        <!-- ── STEP 4: POOL CONFIG ── -->
+        <section class="card" id="pool-config" aria-labelledby="pool-heading">
+          <h2 id="pool-heading"><span class="num">4</span> Configure the Zalmex Pool <span class="tag-both">BOTH PLATFORMS</span></h2>
+          <p>In your ASIC's web dashboard, go to <strong>Miner Configuration</strong> or <strong>Pools</strong> and fill in the three fields below.</p>
+          <div class="pool-config" role="region" aria-label="Zalmex pool settings">
+            <h4><i class="fas fa-hammer" aria-hidden="true"></i> ZALMEX.ONLINE — SMOKE POOL SETTINGS</h4>
+            <div class="pool-row">
+              <div class="pool-label">URL</div>
+              <div class="pool-value" tabindex="0" role="button" aria-label="Click to copy pool URL">stratum+tcp://zalmex.online:3433<span class="copy-icon"><i class="far fa-copy" aria-hidden="true"></i></span></div>
+            </div>
+            <div class="pool-row">
+              <div class="pool-label">Worker</div>
+              <div class="pool-value highlight" aria-label="Enter your SMOKE wallet address as worker">YOUR_SMOKE_ADDRESS&nbsp;(starts&nbsp;with&nbsp;S)</div>
+            </div>
+            <div class="pool-row">
+              <div class="pool-label">Password</div>
+              <div class="pool-value" tabindex="0" role="button" aria-label="Click to copy pool password">c=SMOKE<span class="copy-icon"><i class="far fa-copy" aria-hidden="true"></i></span></div>
+            </div>
+          </div>
+          <div class="callout info">
+            <div class="callout-icon"><i class="fas fa-info-circle" aria-hidden="true"></i></div>
+            <div class="callout-body"><p><strong>Why <span class="inline-code">c=SMOKE</span>?</strong> Zalmex is a multi-coin Scrypt pool. The <span class="inline-code">c=SMOKE</span> flag tells the pool to credit shares to SMOKE and pay out in SMOKE rather than another coin sharing port 3433.</p></div>
+          </div>
+        </section>
+
+        <!-- ── STEP 5: MONITORING ── -->
+        <section class="card" id="monitoring" aria-labelledby="mon-heading">
+          <h2 id="mon-heading"><span class="num">5</span> Monitor Your Miner &amp; Payouts <span class="tag-both">BOTH PLATFORMS</span></h2>
+          <ol class="steps">
+            <li class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h3>ASIC Dashboard</h3>
+                <p>After 2–5 minutes, check the <strong>Miner Status</strong> page for accepted share count and nominal hashrate. Zero accepted shares after 10 minutes indicates a configuration problem.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h3>Pool Stats on Zalmex</h3>
+                <p>Go to <a href="https://zalmex.online" rel="noopener noreferrer" target="_blank">zalmex.online</a> → <strong>Wallet</strong> tab. Paste your full SMOKE address to see live hashrate, share count, and pending balance.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h3>Wallet Payouts</h3>
+                <p>Pool payouts appear in your wallet after <strong>12 transaction confirmations</strong> (~12 min). Mined coinbase outputs require <strong>100 block confirmations + 1</strong> (~101 min) before they are spendable or stakeable.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- ── STEP 6: STAKING ── -->
+        <section class="card" id="staking" aria-labelledby="stake-heading">
+          <h2 id="stake-heading"><span class="num">6</span> Staking (Passive PoS Rewards) <span class="tag-both">BOTH PLATFORMS</span></h2>
+          <p>SMOKE is a hybrid PoW/PoS coin. Once mined coins arrive and mature, your wallet can automatically produce PoS blocks earning <strong>21 SMOKE per block</strong>. Unlock with <em>staking only</em> mode — your private keys never leave the wallet.</p>
+          <div class="table-wrap" role="region" aria-label="Staking parameters">
+            <table class="config-table" aria-label="Staking parameters">
+              <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Min Stake Age</td><td>8 hours</td><td>Coins must be unspent ≥ 8 hours</td></tr>
+                <tr><td>Max Stake Age</td><td>Unlimited</td><td>Older coins = higher staking weight</td></tr>
+                <tr><td>PoS Block Reward</td><td>21 SMOKE / block</td><td>19.95 to staker, 1.05 to treasury</td></tr>
+                <tr><td>Coinbase Maturity</td><td>100 blocks + 1 confirmation</td><td>~101 min before mined coins can stake</td></tr>
+                <tr><td>Staking Mode</td><td>Wallet unlocked for staking only</td><td>Spending requires full passphrase</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code-block" style="margin-top:4px">
+            <div class="code-header"><span class="code-lang">smoke-cli — Enable Staking (Linux/Pi)</span><button class="copy-btn" type="button" aria-label="Copy code">Copy</button></div>
+            <pre><code><span class="c"># Unlock wallet for staking only (9999999 = ~115 day timeout)</span>
+./smoke-cli walletpassphrase <span class="v">"your_passphrase"</span> <span class="v">9999999</span> <span class="v">true</span>
+
+<span class="c"># Confirm staking is active</span>
+./smoke-cli getstakinginfo</code></pre>
+          </div>
+        </section>
+
+        <!-- ── TROUBLESHOOTING ── -->
+        <section class="card" id="troubleshoot" aria-labelledby="ts-heading">
+          <h2 id="ts-heading"><i class="fas fa-wrench" aria-hidden="true"></i> Troubleshooting</h2>
+          <div class="ts-grid" role="list" aria-label="Troubleshooting tips">
+            <div class="ts-card" role="listitem">
+              <div class="ts-problem">ASIC has hashrate but Zalmex shows nothing</div>
+              <div class="ts-solution">Re-check worker address (must start with S). Confirm password is exactly <span class="inline-code">c=SMOKE</span>. Allow up to 10 minutes for the first share to register.</div>
+            </div>
+            <div class="ts-card" role="listitem">
+              <div class="ts-problem">High rejected / dead shares</div>
+              <div class="ts-solution">Verify URL is <span class="inline-code">stratum+tcp://zalmex.online:3433</span> (port 3433 = Scrypt). High latency causes stale shares — minimise network hops between ASIC and pool.</div>
+            </div>
+            <div class="ts-card" role="listitem">
+              <div class="ts-problem">No payout after several hours</div>
+              <div class="ts-solution">Zalmex may delay first payout up to 6 hours. Check pending balance on the Wallet tab. Min payout is 0.001 SMOKE (0.0001 on Sundays).</div>
+            </div>
+            <div class="ts-card" role="listitem">
+              <div class="ts-problem">Wallet not syncing / stuck at 0 blocks</div>
+              <div class="ts-solution">Ensure <span class="inline-code">addnode=cannacoin.duckdns.org</span> is in <span class="inline-code">smoke.conf</span>. Check firewall is not blocking ports 23413/23414. Restart the wallet after editing conf.</div>
+            </div>
+            <div class="ts-card" role="listitem">
+              <div class="ts-problem">Balance shows but is greyed out</div>
+              <div class="ts-solution">Mined coinbase outputs require 100 blocks + 1 confirmation (~101 min) before spendable. Pool payouts need 12 confirmations (~12 min). Both are normal behaviour.</div>
+            </div>
+            <div class="ts-card" role="listitem">
+              <div class="ts-problem">Staking shows "false" on Linux/Pi</div>
+              <div class="ts-solution">Run <span class="inline-code">./smoke-cli walletpassphrase "pass" 9999999 true</span>. Confirm wallet is fully synced: <span class="inline-code">./smoke-cli getinfo</span> — block count should match the network.</div>
+            </div>
+            <div class="ts-card" role="listitem">
+              <div class="ts-problem">ASIC fans at max, low hashrate</div>
+              <div class="ts-solution">Usually a power supply issue. Confirm PSU wattage meets the ASIC's rated draw. Reseat all PCI-e power connectors. Check for thermal throttling in the dashboard.</div>
+            </div>
+            <div class="ts-card" role="listitem">
+              <div class="ts-problem">Cannot find ASIC on network</div>
+              <div class="ts-solution">Confirm Ethernet cable goes into a router LAN port (not modem WAN). Try a different cable. Use <span class="inline-code">nmap -sn 192.168.1.0/24</span> or Advanced IP Scanner to enumerate the subnet.</div>
+            </div>
+            <div class="ts-card" role="listitem">
+              <div class="ts-problem">SHA256 hash does not match</div>
+              <div class="ts-solution"><strong>Delete the file immediately.</strong> Re-download from the official link and verify again. If the mismatch persists, report it in <a href="https://discord.gg/zEQcGdSXrw" rel="noopener noreferrer" target="_blank">Discord</a> at once.</div>
+            </div>
+          </div>
+          <div class="callout tip" style="margin-top:18px">
+            <div class="callout-icon"><i class="fab fa-discord" aria-hidden="true"></i></div>
+            <div class="callout-body"><p>Need live help? Join the <a href="https://discord.gg/zEQcGdSXrw" rel="noopener noreferrer" target="_blank">Cannacoin Discord</a> for community support and a free SMOKE faucet. Check <a href="https://github.com/cannacoin-official/smoke" rel="noopener noreferrer" target="_blank">GitHub</a> for the latest releases and known issues.</p></div>
+          </div>
+        </section>
+
+        <!-- ── QUICK REFERENCE ── -->
+        <section class="card" id="quick-ref" aria-labelledby="qr-heading">
+          <h2 id="qr-heading"><i class="fas fa-bookmark" aria-hidden="true"></i> Quick Reference Card</h2>
+          <div class="table-wrap" role="region" tabindex="0">
+            <table class="config-table" aria-label="Quick reference settings">
+              <thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Pool URL</td><td>stratum+tcp://zalmex.online:3433</td><td>Scrypt port</td></tr>
+                <tr><td>Worker</td><td>Your SMOKE address (starts with S)</td><td>No registration required</td></tr>
+                <tr><td>Password</td><td>c=SMOKE</td><td>Required for correct coin credit</td></tr>
+                <tr><td>Pool Fee</td><td>0.5%</td><td>PPLNS proportional</td></tr>
+                <tr><td>Payout Interval</td><td>Every 1 hour</td><td>0.0001 min on Sundays</td></tr>
+                <tr><td>Min Payout</td><td>0.001 SMOKE</td><td></td></tr>
+                <tr><td>Seed Node</td><td>cannacoin.duckdns.org</td><td>Use in smoke.conf</td></tr>
+                <tr><td>RPC Port</td><td>23413</td><td></td></tr>
+                <tr><td>P2P Port</td><td>23414</td><td></td></tr>
+                <tr><td>PoW Block Reward</td><td>50 SMOKE</td><td>Until block 2,102,400</td></tr>
+                <tr><td>PoS Block Reward</td><td>21 SMOKE (19.95 net)</td><td>1.05 SMOKE/block to treasury</td></tr>
+                <tr><td>Block Time</td><td>1 minute</td><td>1,440 blocks/day</td></tr>
+                <tr><td>Finality</td><td>12 confirmations (~12 min)</td><td></td></tr>
+                <tr><td>Coinbase Maturity</td><td>100 blocks + 1 conf (~101 min)</td><td></td></tr>
+                <tr><td>SHA256SUMS</td><td>cannacoin.org/downloads/smoke/v1.0.0/SHA256SUMS.txt</td><td>Verify before installing</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ── SECURITY MODEL ── -->
+        <section class="card" id="security" aria-labelledby="sec-heading">
+          <h2 id="sec-heading"><i class="fas fa-lock" aria-hidden="true"></i> Security Model</h2>
+          <p>Smoke's security is layered across both consensus phases and the underlying cryptographic structures.</p>
+          <div class="security-grid">
+            <div class="sec-card">
+              <i class="fas fa-hammer" aria-hidden="true"></i>
+              <strong>PoW Phase (Scrypt)</strong>
+              <span>51% hash rate required to reverse confirmed txs. Scrypt memory-hardness moderates ASIC centralisation.</span>
+            </div>
+            <div class="sec-card">
+              <i class="fas fa-coins" aria-hidden="true"></i>
+              <strong>PoS Phase</strong>
+              <span>&gt;50% of actively staked supply required for a majority-stake attack. Economic cost scales with network value.</span>
+            </div>
+            <div class="sec-card">
+              <i class="fas fa-shield-check" aria-hidden="true"></i>
+              <strong>12-Confirmation Finality</strong>
+              <span>Recommended depth makes double-spend attacks economically irrational for typical transaction values.</span>
+            </div>
+            <div class="sec-card">
+              <i class="fas fa-code-branch" aria-hidden="true"></i>
+              <strong>Merkle Tree Integrity</strong>
+              <span>Every block commits to its full transaction set via Merkle root. Altering any tx invalidates the block header.</span>
+            </div>
+            <div class="sec-card">
+              <i class="fas fa-clock" aria-hidden="true"></i>
+              <strong>8-Hour Stake Age Min</strong>
+              <span>Prevents rapid recycling of staked coins to mount consecutive PoS attacks or mempool spam.</span>
+            </div>
+            <div class="sec-card">
+              <i class="fas fa-hourglass-half" aria-hidden="true"></i>
+              <strong>Coinbase Maturity</strong>
+              <span>100 + 1 block maturity prevents newly minted coins from immediately funding chain-reorganisation attempts.</span>
+            </div>
+          </div>
+          <div class="callout warning" style="margin-top:18px">
+            <div class="callout-icon"><i class="fas fa-info-circle" aria-hidden="true"></i></div>
+            <div class="callout-body"><p>The reference implementation has not undergone a formal third-party security audit as of the publication date. Deploying Smoke in high-value commercial applications prior to an independent audit carries inherent risk. Long-range PoS attack resistance relies on checkpoint mechanisms rather than cryptoeconomic guarantees.</p></div>
+          </div>
+        </section>
+
+        <!-- ── PROPOSED FEATURES ── -->
+        <section class="card" id="proposed" aria-labelledby="feat-heading">
+          <h2 id="feat-heading">Feature Status</h2>
+          <p>The table below documents which features are currently live on mainnet versus which are roadmap proposals or theoretical concepts.</p>
+          <div class="table-wrap" role="region" tabindex="0" aria-label="Feature status matrix">
+            <table class="feature-matrix" aria-label="Feature implementation status">
+              <thead><tr><th scope="col">Feature</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>PoW Mining (Scrypt)</td>
+                  <td><span class="badge badge-live"><i class="fas fa-check-circle" aria-hidden="true"></i> LIVE</span></td>
+                  <td>Active until block 2,102,400</td>
+                </tr>
+                <tr>
+                  <td>PoS Staking</td>
+                  <td><span class="badge badge-live"><i class="fas fa-check-circle" aria-hidden="true"></i> LIVE</span></td>
+                  <td>Active from block 2,102,401 onwards</td>
+                </tr>
+                <tr>
+                  <td>P2P Payments</td>
+                  <td><span class="badge badge-live"><i class="fas fa-check-circle" aria-hidden="true"></i> LIVE</span></td>
+                  <td>UTXO model; 12-conf finality</td>
+                </tr>
+                <tr>
+                  <td>SPV Lightweight Client</td>
+                  <td><span class="badge badge-live"><i class="fas fa-check-circle" aria-hidden="true"></i> LIVE</span></td>
+                  <td>Merkle-proof verification of txs</td>
+                </tr>
+                <tr>
+                  <td>Community Treasury</td>
+                  <td><span class="badge badge-live"><i class="fas fa-check-circle" aria-hidden="true"></i> LIVE</span></td>
+                  <td>5% of PoS reward auto-directed at protocol level</td>
+                </tr>
+                <tr>
+                  <td>NFT / Token Standard</td>
+                  <td><span class="badge badge-proposed"><i class="fas fa-flask" aria-hidden="true"></i> PROPOSED</span></td>
+                  <td>Requires protocol extension; not implemented</td>
+                </tr>
+                <tr>
+                  <td>Seed-to-Sale Tracking</td>
+                  <td><span class="badge badge-proposed"><i class="fas fa-flask" aria-hidden="true"></i> PROPOSED</span></td>
+                  <td>Depends on NFT layer; pending specification</td>
+                </tr>
+                <tr>
+                  <td>Inventory Tracking</td>
+                  <td><span class="badge badge-proposed"><i class="fas fa-flask" aria-hidden="true"></i> PROPOSED</span></td>
+                  <td>Roadmap concept; not implemented</td>
+                </tr>
+                <tr>
+                  <td>ChainID Identity Layer</td>
+                  <td><span class="badge badge-proposed"><i class="fas fa-flask" aria-hidden="true"></i> PROPOSED</span></td>
+                  <td>Zero-trust hardware-secured Web3 identity; see <a href="https://github.com/grasshaussoftware/chainid" rel="noopener noreferrer" target="_blank">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td>Encrypted NFT Metadata</td>
+                  <td><span class="badge badge-proposed"><i class="fas fa-flask" aria-hidden="true"></i> PROPOSED</span></td>
+                  <td>Authorised-party access to compliance records</td>
+                </tr>
+                <tr>
+                  <td>Collateralised Lending</td>
+                  <td><span class="badge badge-conceptual"><i class="fas fa-lightbulb" aria-hidden="true"></i> CONCEPTUAL</span></td>
+                  <td>Theoretical only; requires legal analysis, custody framework, price oracles</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout danger" style="margin-top:14px">
+            <div class="callout-icon"><i class="fas fa-circle-exclamation" aria-hidden="true"></i></div>
+            <div class="callout-body"><p>Embedding personally identifying or sensitive information into immutable on-chain records raises privacy, security, and regulatory concerns across many jurisdictions. Proposed compliance features will require careful legal review before implementation.</p></div>
+          </div>
+        </section>
+
+        <!-- ── CONCLUSION ── -->
+        <section class="card" id="conclusion" aria-labelledby="conc-heading">
+          <h2 id="conc-heading">Conclusion</h2>
+          <p>Smoke by Cannacoin&#8482; provides a purpose-built peer-to-peer blockchain for cannabis commerce — combining hybrid Scrypt PoW/PoS consensus, a fixed 420,000,069-coin terminal supply, one-minute block intervals, and protocol-level community treasury funding. The base payment infrastructure is live and operational. Domain-specific extensions — supply-chain provenance, NFT-linked compliance records, and collateralised lending — are identified roadmap directions requiring further specification, security review, and legal analysis before implementation.</p>
+          <p>The full technical whitepaper is available as a PDF at <a href="https://cannacoin.org/whitepaper.pdf" rel="noopener noreferrer" target="_blank">cannacoin.org/whitepaper.pdf</a>. Source code is published at <a href="https://github.com/cannacoin-official/smoke" rel="noopener noreferrer" target="_blank">github.com/cannacoin-official/smoke</a>.</p>
+        </section>
+
+        <!-- ── FAQ ── -->
+        <section class="card" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">FAQ</h2>
+          <ul role="list">
+            <li><strong>What is Smoke by Cannacoin?</strong> A hybrid PoW/PoS cryptocurrency built on Blackcoin 13.2, purpose-designed for cannabis-industry commerce. Fixed supply: 420,000,069 SMOKE.</li>
+            <li><strong>What hardware do I need to mine?</strong> Any Scrypt-compatible ASIC — Antminer L3+, L7, Goldshell Mini-Doge, Innosilicon A6+. Connect via Ethernet and point it at <span class="inline-code">stratum+tcp://zalmex.online:3433</span>, password <span class="inline-code">c=SMOKE</span>.</li>
+            <li><strong>How do I start staking?</strong> After mined coins reach coinbase maturity (100 blocks + 1 confirmation, ~101 minutes), unlock your wallet for staking only. Minimum stake age is 8 hours. Staking yield is variable and not guaranteed.</li>
+            <li><strong>Are proposed features available now?</strong> No. NFT integration, seed-to-sale tracking, inventory tracking, ChainID identity, and collateralized lending are roadmap concepts. Only core blockchain, PoW mining, PoS staking, and P2P payments are currently live.</li>
+            <li><strong>What is the PoS community treasury?</strong> 5% of every PoS block reward (1.05 SMOKE per block) is automatically directed at the protocol level to a community treasury address managed by the Cannacoin Community Foundation. The staker receives the remaining 19.95 SMOKE.</li>
+            <li><strong>Where can I get free SMOKE?</strong> Join the Discord at <a href="https://discord.gg/zEQcGdSXrw" rel="noopener noreferrer" target="_blank">discord.gg/zEQcGdSXrw</a> and follow the faucet instructions.</li>
+            <li><strong>Is there a formal security audit?</strong> Not as of the publication date. The reference implementation has not undergone independent third-party security review. High-value deployments should await an audit.</li>
+          </ul>
+        </section>
+
+        <!-- ── FULL PARAMETERS ── -->
+        <section class="card" id="full-params" aria-labelledby="fp-heading">
+          <h2 id="fp-heading"><i class="fas fa-table-list" aria-hidden="true"></i> Full Protocol Parameters</h2>
+          <p>Complete reference for all Smoke blockchain parameters, for developers, exchanges, and integrations.</p>
+          <div class="table-wrap" role="region" tabindex="0">
+            <table class="config-table params-table" aria-label="Complete Smoke protocol parameters">
+              <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td colspan="3" style="background:var(--tip-bg);font-weight:700;font-size:.8em;letter-spacing:.5px;text-transform:uppercase;color:var(--primary)">Identity</td></tr>
+                <tr><td>Coin Name</td><td>Smoke</td><td></td></tr>
+                <tr><td>Ticker</td><td>SMOKE</td><td></td></tr>
+                <tr><td>Project Name</td><td>Smoke by Cannacoin™</td><td>Cannacoin Community Foundation</td></tr>
+                <tr><td>Website</td><td>https://cannacoin.org</td><td></td></tr>
+                <tr><td>GitHub</td><td>https://github.com/cannacoin-official/smoke</td><td></td></tr>
+                <tr><td>Contact</td><td>deusopus@gmail.com</td><td>Author: deusopus</td></tr>
+                <tr><td>Genesis Timestamp</td><td>"the quick brown fox jumped over the lazy dog"</td><td>Coinbase arbitrary data field</td></tr>
+                <tr><td colspan="3" style="background:var(--tip-bg);font-weight:700;font-size:.8em;letter-spacing:.5px;text-transform:uppercase;color:var(--primary)">Supply</td></tr>
+                <tr><td>Total Supply</td><td>420,000,069 SMOKE</td><td>Fixed terminal cap</td></tr>
+                <tr><td>Premine</td><td>21,000,003 SMOKE</td><td>5.0% of total supply</td></tr>
+                <tr><td>Premine — Development</td><td>8,400,001.2 SMOKE (40%)</td><td></td></tr>
+                <tr><td>Premine — Marketing</td><td>6,300,000.9 SMOKE (30%)</td><td></td></tr>
+                <tr><td>Premine — Community</td><td>6,300,000.9 SMOKE (30%)</td><td></td></tr>
+                <tr><td>PoW Total</td><td>105,120,000 SMOKE</td><td>50 × 2,102,400 blocks</td></tr>
+                <tr><td>PoS Total</td><td>293,880,066 SMOKE</td><td>21 × ~13,994,289 blocks</td></tr>
+                <tr><td colspan="3" style="background:var(--tip-bg);font-weight:700;font-size:.8em;letter-spacing:.5px;text-transform:uppercase;color:var(--primary)">Consensus</td></tr>
+                <tr><td>PoW Algorithm</td><td>Scrypt (N=1024, r=1, p=1)</td><td>Memory-hard; ASIC-resistant</td></tr>
+                <tr><td>Base Codebase</td><td>Blackcoin 13.2</td><td>Via WalletBuilders.com</td></tr>
+                <tr><td>PoW Reward</td><td>50 SMOKE / block</td><td>Constant; no halving</td></tr>
+                <tr><td>PoW End Block</td><td>2,102,400</td><td>~4 years at target spacing</td></tr>
+                <tr><td>PoS Reward</td><td>21 SMOKE / block</td><td>Flat; not %-of-stake</td></tr>
+                <tr><td>PoS Treasury</td><td>1.05 SMOKE / block (5%)</td><td>Protocol-level auto-direction</td></tr>
+                <tr><td>PoS Net Staker</td><td>19.95 SMOKE / block</td><td>95% of 21 SMOKE</td></tr>
+                <tr><td>Min Stake Age</td><td>8 hours</td><td>480 blocks at target spacing</td></tr>
+                <tr><td>Max Stake Age</td><td>Unlimited</td><td>Coin age accrues indefinitely</td></tr>
+                <tr><td>Coinbase Maturity</td><td>100 blocks + 1 confirmation</td><td>~101 minutes at target spacing</td></tr>
+                <tr><td colspan="3" style="background:var(--tip-bg);font-weight:700;font-size:.8em;letter-spacing:.5px;text-transform:uppercase;color:var(--primary)">Network</td></tr>
+                <tr><td>Block Spacing</td><td>60 seconds</td><td>1,440 blocks/day</td></tr>
+                <tr><td>Difficulty Retarget</td><td>Every 120 blocks</td><td>~120 minutes of target time</td></tr>
+                <tr><td>Confirmations</td><td>12 blocks</td><td>~12 minutes</td></tr>
+                <tr><td>P2P Port</td><td>23414</td><td>Inter-node</td></tr>
+                <tr><td>RPC Port</td><td>23413</td><td>Local JSON-RPC</td></tr>
+                <tr><td>Mainnet Prefix</td><td>S</td><td>Base58Check version byte</td></tr>
+                <tr><td>Testnet Prefix</td><td>T</td><td>Base58Check version byte</td></tr>
+                <tr><td>Seed Node</td><td>cannacoin.duckdns.org</td><td>Hardcoded bootstrap</td></tr>
+                <tr><td colspan="3" style="background:rgba(255,193,7,.08);font-weight:700;font-size:.8em;letter-spacing:.5px;text-transform:uppercase;color:#7a5000">Proposed / Conceptual</td></tr>
+                <tr><td>NFT Standard</td><td>[PROPOSED]</td><td>Not implemented; pending specification</td></tr>
+                <tr><td>Supply-Chain Tracking</td><td>[PROPOSED]</td><td>Depends on NFT layer</td></tr>
+                <tr><td>ChainID Identity</td><td>[PROPOSED]</td><td>github.com/grasshaussoftware/chainid</td></tr>
+                <tr><td>Collateralised Lending</td><td>[CONCEPTUAL]</td><td>Theoretical only; legal review required</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SOCIAL ICONS -->
+        <nav class="social-icons" aria-label="External links">
+          <a href="https://cannacoin.org/whitepaper.pdf" rel="noopener noreferrer" target="_blank" title="Download Whitepaper PDF"><i class="fas fa-file-pdf" aria-hidden="true"></i><span class="sr-only">Whitepaper PDF</span></a>
+          <a href="https://github.com/cannacoin-official/smoke" rel="noopener noreferrer" target="_blank" title="GitHub Repository"><i class="fab fa-github" aria-hidden="true"></i><span class="sr-only">GitHub</span></a>
+          <a href="https://discord.gg/zEQcGdSXrw" rel="noopener noreferrer" target="_blank" title="Official Discord"><i class="fab fa-discord" aria-hidden="true"></i><span class="sr-only">Discord</span></a>
+          <a href="https://x.com/CannacoinTM" rel="noopener noreferrer" target="_blank" title="Follow on X (Twitter)"><i class="fab fa-x-twitter" aria-hidden="true"></i><span class="sr-only">X (Twitter)</span></a>
+          <a href="https://zalmex.online" rel="noopener noreferrer" target="_blank" title="Zalmex SMOKE Mining Pool"><i class="fas fa-fish" aria-hidden="true"></i><span class="sr-only">Zalmex Pool</span></a>
+        </nav>
+
+      </main>
+
+      <footer class="footer">
+        <p><i class="fas fa-seedling" aria-hidden="true"></i> Whitepaper &amp; mining tutorial for <a href="https://cannacoin.org">Smoke by Cannacoin™</a> · Pool: <a href="https://zalmex.online" rel="noopener noreferrer" target="_blank">Zalmex.online</a> · Community: <a href="https://discord.gg/zEQcGdSXrw" rel="noopener noreferrer" target="_blank">Discord</a></p>
+        <p><i class="fas fa-camera" aria-hidden="true"></i> Media credited to Pavel Danilyuk via Pexels</p>
+        <p><i class="fas fa-copyright" aria-hidden="true"></i> Copyright 2025.The "Cannacoin" brand is a registered trademark with the USPTO. All rights reserved.</p>
+        <p><i class="fas fa-user-edit" aria-hidden="true"></i> Authored by <a href="mailto:deusopus@gmail.com">deusopus</a></p>
+        <p>Educational information only — not financial, legal, tax, investment, or cannabis-compliance advice. Cryptocurrency values and mining economics are variable and not guaranteed.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    'use strict';
+
+    /* ── READING PROGRESS BAR ────────────────────────────── */
+    var bar = document.getElementById('progress-bar');
+    function updateProgress(){
+      var scrolled = window.scrollY;
+      var total = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = total > 0 ? Math.round((scrolled/total)*100) : 0;
+      bar.style.width = pct + '%';
+      bar.setAttribute('aria-valuenow', pct);
+    }
+    window.addEventListener('scroll', updateProgress, {passive:true});
+    updateProgress();
+
+    /* ── BACK TO TOP ─────────────────────────────────────── */
+    var backTop = document.getElementById('back-top');
+    window.addEventListener('scroll', function(){
+      backTop.classList.toggle('show', window.scrollY > 400);
+    }, {passive:true});
+    backTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+
+    /* ── THEME TOGGLE ────────────────────────────────────── */
+    var themeBtn = document.getElementById('themeToggle');
+    var icon = themeBtn.querySelector('i');
+    function applyTheme(dark){
+      if(dark){
+        document.documentElement.setAttribute('data-theme','dark');
+        icon.className = 'fas fa-sun';
+        localStorage.setItem('theme','dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        icon.className = 'fas fa-moon';
+        localStorage.setItem('theme','light');
+      }
+    }
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if(saved === 'dark' || (!saved && sys)) icon.className = 'fas fa-sun';
+    themeBtn.addEventListener('click', function(){
+      applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
+    });
+
+    /* ── MOBILE SIDEBAR TOGGLE ───────────────────────────── */
+    var sToggle = document.getElementById('sidebarToggle');
+    var sNav = document.getElementById('sidebarNav');
+    sToggle.addEventListener('click', function(){
+      var expanded = sToggle.getAttribute('aria-expanded') === 'true';
+      sToggle.setAttribute('aria-expanded', !expanded);
+      sNav.classList.toggle('collapsed', expanded);
+      var chevron = sToggle.querySelector('.fa-chevron-down, .fa-chevron-up');
+      if(chevron) chevron.className = expanded ? 'fas fa-chevron-down' : 'fas fa-chevron-up';
+    });
+    // Auto-collapse on mobile
+    if(window.innerWidth <= 768){
+      sNav.classList.add('collapsed');
+      sToggle.setAttribute('aria-expanded','false');
+    }
+
+    /* ── COPY TOAST ──────────────────────────────────────── */
+    var toastEl = document.getElementById('copy-announce');
+    var toastTimer;
+    function showToast(msg){
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1800);
+    }
+    function copyText(text, label){
+      if(!text) return;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('Copied' + (label ? ': ' + label : ''));
+        }).catch(function(){});
+      } else {
+        // Fallback
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); showToast('Copied'); } catch(e){}
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* ── COPY BUTTONS (code blocks) ──────────────────────── */
+    document.querySelectorAll('.copy-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var block = btn.closest('.code-block');
+        if(!block) return;
+        var pre = block.querySelector('pre');
+        if(!pre) return;
+        var orig = btn.textContent;
+        copyText(pre.textContent, null);
+        btn.textContent = 'Copied!';
+        setTimeout(function(){ btn.textContent = orig; }, 1500);
+      });
+    });
+
+    /* ── COPY POOL VALUES ────────────────────────────────── */
+    document.querySelectorAll('.pool-value[role="button"]').forEach(function(el){
+      function doCopy(){
+        var raw = (el.childNodes[0] && el.childNodes[0].textContent || '').trim();
+        if(!raw) return;
+        copyText(raw, null);
+        var ic = el.querySelector('.copy-icon');
+        if(ic){
+          ic.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>';
+          setTimeout(function(){ ic.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i>'; }, 1500);
+        }
+      }
+      el.addEventListener('click', doCopy);
+      el.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doCopy(); }
+      });
+    });
+
+    /* ── CHECKLIST (persisted in localStorage) ───────────── */
+    var STORAGE_KEY = 'smoke_checklist';
+    var boxes = document.querySelectorAll('.checklist .check-box');
+    var saved_checks = {};
+    try{ saved_checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e){}
+    boxes.forEach(function(box, idx){
+      if(saved_checks[idx]) box.classList.add('done'), box.setAttribute('aria-checked','true');
+      function toggle(){
+        var done = box.classList.toggle('done');
+        box.setAttribute('aria-checked', done ? 'true' : 'false');
+        saved_checks[idx] = done;
+        try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(saved_checks)); } catch(e){}
+      }
+      box.addEventListener('click', toggle);
+      box.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+      });
+    });
+
+    /* ── OS TABS (with localStorage persistence) ─────────── */
+    var TAB_KEY = 'smoke_os_pref';
+    var savedOS = localStorage.getItem(TAB_KEY) || 'win';
+    document.querySelectorAll('.os-section').forEach(function(section){
+      var tabs = section.querySelectorAll('.os-tab');
+      var panes = section.querySelectorAll('.os-pane');
+      function activateOS(os){
+        tabs.forEach(function(t){
+          var isThis = t.classList.contains(os);
+          t.classList.toggle('active', isThis);
+          t.setAttribute('aria-selected', isThis ? 'true' : 'false');
+        });
+        panes.forEach(function(p){
+          var isThis = p.id.includes(os);
+          p.classList.toggle('active', isThis);
+        });
+        localStorage.setItem(TAB_KEY, os);
+      }
+      // Apply saved preference
+      if(savedOS === 'linux' || savedOS === 'win') activateOS(savedOS);
+      tabs.forEach(function(tab){
+        tab.addEventListener('click', function(){
+          var os = tab.classList.contains('linux') ? 'linux' : 'win';
+          activateOS(os);
+        });
+      });
+    });
+
+    /* ── ACTIVE SIDEBAR LINK ON SCROLL ───────────────────── */
+    var anchors = Array.from(document.querySelectorAll('main [id]'));
+    var links = Array.from(document.querySelectorAll('.sidebar a[href^="#"]'));
+    function updateActive(){
+      var current = '';
+      var offset = window.innerWidth <= 768 ? 40 : 120;
+      anchors.forEach(function(a){
+        if(a.getBoundingClientRect().top - offset <= 0) current = a.id;
+      });
+      links.forEach(function(l){
+        l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+      });
+    }
+    window.addEventListener('scroll', updateActive, {passive:true});
+    updateActive();
+
+    /* ── CRYPTO TICKER (CoinGecko) ───────────────────────── */
+    (function(){
+      var ENDPOINT = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=25&page=1&sparkline=false&price_change_percentage=24h';
+      var track = document.getElementById('cryptoTickerTrack');
+      function buildItems(coins){
+        var html = '';
+        coins.forEach(function(c){
+          var pct = (c.price_change_percentage_24h || 0).toFixed(2);
+          var dir = pct >= 0 ? 'up' : 'down';
+          var arrow = pct >= 0 ? '\u25b2' : '\u25bc';
+          var price = c.current_price;
+          var fmt = price >= 1 ? '$' + price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}) : '$' + price.toPrecision(4);
+          html += '<span class="crypto-item">'
+            + '<img src="' + c.image + '" alt="" loading="lazy">'
+            + '<span class="crypto-symbol">' + c.symbol + '</span>'
+            + '<span class="crypto-price">' + fmt + '</span>'
+            + '<span class="crypto-change ' + dir + '">' + arrow + ' ' + Math.abs(pct) + '%</span>'
+            + '</span>';
+        });
+        return html;
+      }
+      function loadTicker(){
+        var x = new XMLHttpRequest();
+        x.open('GET', ENDPOINT);
+        x.onload = function(){
+          if(x.status === 200){
+            try{
+              var coins = JSON.parse(x.responseText);
+              var items = buildItems(coins);
+              track.innerHTML = items + items;
+            }catch(e){}
+          }
+        };
+        x.onerror = function(){
+          track.innerHTML = '<span class="crypto-item" style="color:var(--muted)">Crypto prices unavailable</span>';
+        };
+        x.send();
+      }
+      loadTicker();
+      setInterval(loadTicker, 120000);
+    }());
+
+    /* ── HERO VIDEO FALLBACK ──────────────────────────────── */
+    var vid = document.getElementById('heroVideo');
+    if(vid){
+      vid.addEventListener('error', function(){
+        vid.style.display = 'none';
+      });
+    }
+
+  }());
+  </script>
+</body>
+</html>
